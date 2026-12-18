@@ -1,25 +1,33 @@
-const CACHE = 'choro-assistant-v1';
-const BASE = new URL('./', self.registration.scope).pathname; // e.g. '/Choro-Assistant/'
-const INDEX_URL = `${BASE}index.html`;
+const CACHE_PREFIX = 'choro-assistant-';
+const CACHE = `${CACHE_PREFIX}1.0.1+1`;
+
+async function putNormalized(cache, req, res) {
+  if (!res || !res.ok) return;
+  const url = new URL(req.url);
+  url.search = ''; // normalize query-busted requests if desired
+  await cache.put(url.toString(), res.clone());
+}
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    const urls = new Set([BASE, INDEX_URL, 'manifest.json', 'flutter_bootstrap.js']);
+    const urls = new Set(['./', 'index.html', 'manifest.json', 'flutter_bootstrap.js']);
 
     try {
-      const r = await fetch('precache.json', { cache: 'no-cache' });
+      const r = await fetch(`precache.json?_=${Date.now()}`, { cache: 'no-store' });
       if (r.ok) {
-        const extra = await r.json();
-        if (Array.isArray(extra)) extra.forEach((u) => urls.add(u));
+        const data = await r.json();
+        const list = Array.isArray(data) ? data : (data.files || []);
+        for (const u of list) urls.add(u);
       }
     } catch (_) {}
 
-    const results = await Promise.allSettled(
-      [...urls].map((u) => cache.add(new Request(u, { cache: 'reload' })))
+    await Promise.allSettled(
+      [...urls].map(async (u) => {
+        const res = await fetch(new Request(u, { cache: 'reload' }));
+        await putNormalized(cache, new Request(u), res);
+      })
     );
-    const failed = results.filter((x) => x.status === 'rejected').length;
-    if (failed) console.warn(`[SW] ${failed} precache entries failed`);
   })());
   self.skipWaiting();
 });
@@ -27,7 +35,9 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    await Promise.all(
+      keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE).map((k) => caches.delete(k))
+    );
     await self.clients.claim();
   })());
 });
@@ -36,40 +46,41 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || !req.url.startsWith(self.location.origin)) return;
 
-  if (req.mode === 'navigate') {
-    e.respondWith((async () => {
-      const cache = await caches.open(CACHE);
-      const cachedIndex = await cache.match(INDEX_URL) || await caches.match('index.html');
-      try {
-        const res = await fetch(req);
-        if (res.ok) cache.put(INDEX_URL, res.clone());
-        return res;
-      } catch (_) {
-        return cachedIndex || new Response('Offline', { status: 503 });
-      }
-    })());
+  const url = new URL(req.url);
+  const isManifestOrSw = url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/precache.json');
+
+  if (isManifestOrSw) {
+    e.respondWith(
+      fetch(new Request(req.url, { cache: 'no-store' })).catch(() => caches.match(req, { ignoreSearch: true }))
+    );
     return;
   }
 
-  // Cache-first for app shell/assets, with background refresh
+  // Stale-while-revalidate: instant offline boot, updates cache whenever online
   e.respondWith((async () => {
-    const cached = await caches.match(req, { ignoreSearch: true });
-    const networkFetch = fetch(req).then((res) => {
+    const cache = await caches.open(CACHE);
+    const cached = await cache.match(req) || await caches.match(url.origin + url.pathname);
+
+    const networkUpdate = fetch(req).then(async (res) => {
       if (res.ok) {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(req, copy));
+        await cache.put(req, res.clone());
+        await putNormalized(cache, req, res);
       }
       return res;
     });
 
     if (cached) {
-      networkFetch.catch(() => {});
+      e.waitUntil(networkUpdate.catch(() => {}));
       return cached;
     }
 
     try {
-      return await networkFetch;
+      return await networkUpdate;
     } catch (_) {
+      if (req.mode === 'navigate') {
+        const fallback = await cache.match('index.html');
+        if (fallback) return fallback;
+      }
       return new Response('Offline', { status: 503 });
     }
   })());
