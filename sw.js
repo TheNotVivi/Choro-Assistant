@@ -1,43 +1,76 @@
 const CACHE = 'choro-assistant-v1';
+const BASE = new URL('./', self.registration.scope).pathname; // e.g. '/Choro-Assistant/'
+const INDEX_URL = `${BASE}index.html`;
 
-self.addEventListener('install', e => {
+self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    let list = ['./', 'index.html'];
+    const urls = new Set([BASE, INDEX_URL, 'manifest.json', 'flutter_bootstrap.js']);
+
     try {
       const r = await fetch('precache.json', { cache: 'no-cache' });
-      list = list.concat(await r.json());
+      if (r.ok) {
+        const extra = await r.json();
+        if (Array.isArray(extra)) extra.forEach((u) => urls.add(u));
+      }
     } catch (_) {}
-    await Promise.allSettled(
-      list.map(u => cache.add(new Request(u, { cache: 'reload' }))));
+
+    const results = await Promise.allSettled(
+      [...urls].map((u) => cache.add(new Request(u, { cache: 'reload' })))
+    );
+    const failed = results.filter((x) => x.status === 'rejected').length;
+    if (failed) console.warn(`[SW] ${failed} precache entries failed`);
   })());
   self.skipWaiting();
 });
 
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))));
-  self.clients.claim();
+self.addEventListener('activate', (e) => {
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
 
-self.addEventListener('fetch', e => {
+self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || !req.url.startsWith(self.location.origin)) return;
-  e.respondWith(
-    fetch(req).then(res => {
+
+  if (req.mode === 'navigate') {
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      const cachedIndex = await cache.match(INDEX_URL) || await caches.match('index.html');
+      try {
+        const res = await fetch(req);
+        if (res.ok) cache.put(INDEX_URL, res.clone());
+        return res;
+      } catch (_) {
+        return cachedIndex || new Response('Offline', { status: 503 });
+      }
+    })());
+    return;
+  }
+
+  // Cache-first for app shell/assets, with background refresh
+  e.respondWith((async () => {
+    const cached = await caches.match(req, { ignoreSearch: true });
+    const networkFetch = fetch(req).then((res) => {
       if (res.ok) {
         const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(req, copy));
+        caches.open(CACHE).then((c) => c.put(req, copy));
       }
       return res;
-    }).catch(async () => {
-      const hit = await caches.match(req, { ignoreSearch: true });
-      if (hit) return hit;
-      if (req.mode === 'navigate') {
-        const index = await caches.match('index.html');
-        if (index) return index;
-      }
+    });
+
+    if (cached) {
+      networkFetch.catch(() => {});
+      return cached;
+    }
+
+    try {
+      return await networkFetch;
+    } catch (_) {
       return new Response('Offline', { status: 503 });
-    })
-  );
+    }
+  })());
 });
