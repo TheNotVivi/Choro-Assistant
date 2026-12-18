@@ -77,7 +77,7 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker
-          .register('/Choro-Assistant/sw.js', { scope: '/Choro-Assistant/' })
+          .register('sw.js', { scope: '/Choro-Assistant/' })
           .then((r) => console.log('SW registered:', r.scope))
           .catch((e) => console.error('SW failed:', e));
       });
