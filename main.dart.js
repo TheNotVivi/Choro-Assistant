@@ -46138,7 +46138,7 @@ ey(a){return!0}}
 A.abH.prototype={}
 A.LK.prototype={
 M(a){var s=null,r=A.aH8(B.ES,B.ae)
-return new A.zk(B.P2,"Choro Assistant",A.uJ(s,s,B.K8,B.ON,B.YD.ak2("Roboto",A.b(["Yekan"],t.s)),r,s),!1,s)}}
+return new A.zk(B.P2,"Choro Assistant",A.uJ(s,s,B.K8,B.ON,B.YD.ak2("Roboto",A.b(["Yekan","NotoColorEmoji"],t.s)),r,s),!1,s)}}
 A.zx.prototype={
 av(){return A.aUt()}}
 A.Eg.prototype={

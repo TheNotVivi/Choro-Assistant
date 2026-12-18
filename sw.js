@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'choro-assistant-';
-const CACHE_NAME = `${CACHE_PREFIX}1.0.1+3`;
+const CACHE_NAME = `${CACHE_PREFIX}1.0.1+4`;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -62,6 +62,13 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
+  // 1. Handle HTML5 <audio>/<video> Range requests from Cache Storage
+  if (event.request.headers.has('range')) {
+    event.respondWith(handleRangeRequest(event.request));
+    return;
+  }
+
+  // 2. Handle page navigations offline
   if (event.request.mode === 'navigate') {
     event.respondWith(
       caches.match('index.html', { ignoreSearch: true }).then((cachedPage) => {
@@ -71,6 +78,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // 3. Standard asset lookup
   event.respondWith(
     caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
       if (cachedResponse) return cachedResponse;
@@ -87,3 +95,36 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
+async function handleRangeRequest(request) {
+  // Strip the Range header when looking up the full file in Cache Storage
+  const cachedResponse = await caches.match(request.url, { ignoreSearch: true });
+  if (!cachedResponse) {
+    return fetch(request);
+  }
+
+  const arrayBuffer = await cachedResponse.arrayBuffer();
+  const rangeHeader = request.headers.get('range');
+  const bytesMatch = /^bytes=(\d+)-(\d+)?$/g.exec(rangeHeader);
+
+  if (!bytesMatch) {
+    return new Response(arrayBuffer, {
+      status: 200,
+      headers: cachedResponse.headers,
+    });
+  }
+
+  const start = Number(bytesMatch[1]);
+  const end = bytesMatch[2] ? Number(bytesMatch[2]) : arrayBuffer.byteLength - 1;
+  const slicedBuffer = arrayBuffer.slice(start, end + 1);
+
+  const headers = new Headers(cachedResponse.headers);
+  headers.set('Content-Range', `bytes ${start}-${end}/${arrayBuffer.byteLength}`);
+  headers.set('Content-Length', String(slicedBuffer.byteLength));
+
+  return new Response(slicedBuffer, {
+    status: 206,
+    statusText: 'Partial Content',
+    headers,
+  });
+}
