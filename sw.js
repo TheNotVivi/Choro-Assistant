@@ -1,30 +1,46 @@
 const CACHE_PREFIX = 'choro-assistant-';
-const CACHE_NAME = `${CACHE_PREFIX}1.0.1+2`;
+const CACHE_NAME = `${CACHE_PREFIX}1.0.1+3`;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
-      const cache = await caches.open(CACHE_NAME);
-      const response = await fetch('precache.json', { cache: 'no-store' });
-      const files = await response.json();
+      if (!navigator.onLine) {
+        console.warn('[SW] Skipping precache: browser is offline.');
+        return;
+      }
 
-      // Cache './' and 'index.html' plus every file in precache.json individually
-      const urlsToCache = ['./', 'index.html', ...files];
+      try {
+        const cache = await caches.open(CACHE_NAME);
+        const response = await fetch('precache.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error(`precache.json HTTP ${response.status}`);
 
-      await Promise.all(
-        urlsToCache.map(async (url) => {
-          try {
-            const res = await fetch(url, { cache: 'no-store' });
-            if (res.ok) {
-              await cache.put(url, res);
-            } else {
-              console.warn(`[SW] Failed to cache (${res.status}): ${url}`);
-            }
-          } catch (err) {
-            console.warn(`[SW] Network error caching: ${url}`, err);
-          }
-        })
-      );
+        const files = await response.json();
+        const urlsToCache = ['./', 'index.html', ...files];
+
+        // Fetch sequentially in small batches (5 at a time) so GitHub Pages doesn't throttle/drop connections
+        const BATCH_SIZE = 5;
+        for (let i = 0; i < urlsToCache.length; i += BATCH_SIZE) {
+          const batch = urlsToCache.slice(i, i + BATCH_SIZE);
+          await Promise.all(
+            batch.map(async (url) => {
+              try {
+                const res = await fetch(url, { cache: 'no-store' });
+                if (res.ok) {
+                  await cache.put(url, res);
+                } else {
+                  console.warn(`[SW] Failed to cache (${res.status}): ${url}`);
+                }
+              } catch (err) {
+                console.warn(`[SW] Network error caching: ${url}`, err);
+              }
+            })
+          );
+        }
+        console.log(`[SW] Precached ${urlsToCache.length} files into ${CACHE_NAME}`);
+      } catch (err) {
+        console.error('[SW] Install failed:', err);
+        throw err; // Tells browser install failed so it doesn't activate an empty cache
+      }
     })()
   );
   self.skipWaiting();
@@ -46,7 +62,6 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
-  // Handle page navigations offline (e.g. opening /Choro-Assistant/ or refreshing)
   if (event.request.mode === 'navigate') {
     event.respondWith(
       caches.match('index.html', { ignoreSearch: true }).then((cachedPage) => {
