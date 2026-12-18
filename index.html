@@ -76,10 +76,12 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script>
-    if (Navigator.serviceWorker) {
-      navigator.serviceWorker.ready.then((registration) => {
-        registration.active.postMessage("downloadOffline");
-      })
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(r => console.log('SW registered:', r.scope))
+          .catch(e => console.error('SW failed:', e));
+      });
     }
 
     function toggleFullscreen() {
