@@ -1,11 +1,16 @@
 const CACHE = 'choro-assistant-v1';
-const CORE = ['./', 'index.html', 'manifest.json', 'main.dart.js',
-              'flutter.js', 'flutter_bootstrap.js',
-              'icons/Icon-192.png', 'icons/Icon-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c =>
-    Promise.allSettled(CORE.map(u => c.add(u)))));
+  e.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    let list = ['./', 'index.html'];
+    try {
+      const r = await fetch('precache.json', { cache: 'no-cache' });
+      list = list.concat(await r.json());
+    } catch (_) {}
+    await Promise.allSettled(
+      list.map(u => cache.add(new Request(u, { cache: 'reload' }))));
+  })());
   self.skipWaiting();
 });
 
@@ -25,8 +30,14 @@ self.addEventListener('fetch', e => {
         caches.open(CACHE).then(c => c.put(req, copy));
       }
       return res;
-    }).catch(() =>
-      caches.match(req, { ignoreSearch: true }).then(hit =>
-        hit || (req.mode === 'navigate' ? caches.match('index.html') : undefined)))
+    }).catch(async () => {
+      const hit = await caches.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      if (req.mode === 'navigate') {
+        const index = await caches.match('index.html');
+        if (index) return index;
+      }
+      return new Response('Offline', { status: 503 });
+    })
   );
 });
