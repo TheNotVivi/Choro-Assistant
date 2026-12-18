@@ -45,7 +45,7 @@
   <link rel="icon" type="image/png" href="favicon.png" />
 
   <title>Choro Assistant</title>
-  <link rel="manifest" href="version.json">
+  <link rel="manifest" href="manifest.json">
 
   <style>
     .hidden-button {
@@ -76,11 +76,11 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script>
-    if (Navigator.serviceWorker) {
-      navigator.serviceWorker.ready.then((registration) => {
-        registration.active.postMessage("downloadOffline");
-      })
-    }
+    // if (Navigator.serviceWorker) {
+    //   navigator.serviceWorker.ready.then((registration) => {
+    //     registration.active.postMessage("downloadOffline");
+    //   })
+    // }
 
     function toggleFullscreen() {
       if (!document.fullscreenElement) {
