@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Choro — The Grimoire of the Summoned</title>
+    <style>
+        @font-face {
+            font-family: 'IranSans';
+            src: url('fonts/IranSansX_Regular.ttf') format('truetype');
+        }
+
+        :root {
+            --bg: #0e0a1f;
+            --bg2: #09041a;
+            --ink: #ece6ff;
+            --gold: #f3c86b;
+            --mut: #b7abdc;
+            color-scheme: dark
+        }
+
+        @media(prefers-color-scheme:light) {
+            :root {
+                --bg: #f6f0ff;
+                --bg2: #fff;
+                --ink: #241a45;
+                --gold: #8a5a00;
+                --mut: #5a4c86;
+                color-scheme: light
+            }
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(circle at 20% 0, var(--bg2), var(--bg) 60%);
+            color: var(--ink);
+            font: 18px/1.6 IranSans, 'Palatino Linotype', serif
+        }
+
+        main {
+            max-width: 980px;
+            margin: auto;
+            padding: 24px 20px 80px
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: IranSans, 'Palatino Linotype', serif;
+            color: var(--gold);
+            line-height: 1.2
+        }
+
+        h2 {
+            font-size: 2rem;
+            border-bottom: 2px solid;
+            border-image: linear-gradient(-90deg, #ff2a10, #ff7a00, #d8d800, #2fc000, #2a4cff, #a000c0, transparent) 1;
+            padding-bottom: 6px;
+            margin-top: 56px
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin-top: 28px
+        }
+
+        .hero {
+            text-align: center;
+            padding: 36px 0 10px
+        }
+
+        .hero h1 {
+            font-size: 3.6rem;
+            margin: 0;
+            letter-spacing: .12em;
+            background: linear-gradient(90deg, #ff2a10, #ff7a00, #f3e000, #2fc000, #2a4cff, #c04cff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        .hero p {
+            color: var(--mut);
+            margin: .2em
+        }
+
+        .hero .row img {
+            margin: 4px
+        }
+
+        .co {
+            border-right: 6px solid var(--k);
+            background: color-mix(in srgb, var(--k) 14%, transparent);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin: 14px 0
+        }
+
+        .row {
+            flex-direction: row;
+        }
+
+        .w-auto {
+            width: auto;
+        }
+
+        .w-fit {
+            width: fit-content;
+        }
+
+        .d-flex {
+            display: flex;
+        }
+
+        .d-block {
+            display: block;
+        }
+
+        .gap-15 {
+            gap: 15px;
+        }
+
+        .co b {
+            /* display: block; */
+            margin-bottom: 2px
+        }
+
+        .res {
+            --k: #2fc000
+        }
+
+        .unr {
+            --k: #ff2a10
+        }
+
+        .rem {
+            --k: #2a4cff
+        }
+
+        .ex {
+            --k: #d8b800
+        }
+
+        .legend {
+            --k: #a000c0
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 14px 0;
+            font-size: 1.15rem
+        }
+
+        th,
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+            text-align: right;
+            vertical-align: middle
+        }
+
+        th {
+            color: var(--gold)
+        }
+
+        tr[style] td.nm {
+            font-weight: bold;
+            color: var(--c)
+        }
+
+        tr[style] td:first-child {
+            border-right: 6px solid var(--c)
+        }
+
+        td.num {
+            font-size: 1.6rem;
+            text-align: center
+        }
+
+        .ic {
+            border-radius: 50%;
+            box-shadow: 0 0 12px color-mix(in srgb, var(--c, #888) 70%, transparent);
+            vertical-align: middle
+        }
+
+        .fit {
+            object-fit: contain;
+        }
+
+        .pad-5 {
+            padding: 5px;
+        }
+
+        .pad-l {
+            padding-left: var(--pad);
+        }
+
+        .pad-r {
+            padding-right: var(--pad);
+        }
+
+        .pad-t {
+            padding-top: var(--pad);
+        }
+
+        .pad-b {
+            padding-bottom: var(--pad);
+        }
+
+        .pad-h {
+            padding-left: var(--pad);
+            padding-right: var(--pad);
+        }
+
+        .pad-v {
+            padding-top: var(--pad);
+            padding-bottom: var(--pad);
+        }
+
+        .m-auto {
+            margin: auto;
+        }
+
+        .hero {
+            --c: #c04cff
+        }
+
+        .arena {
+            margin: 18px 0;
+            text-align: center
+        }
+
+        .arena img {
+            max-width: 100%;
+            width: 720px;
+            border: 6px double var(--gold);
+            border-radius: 18px;
+            box-shadow: 0 0 40px #a000c066;
+            background: #fff
+        }
+
+        .arena figcaption,
+        .sheet figcaption {
+            color: var(--mut);
+            font-style: italic;
+            margin-top: 8px
+        }
+
+        .sheets {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px
+        }
+
+        .sheet {
+            margin: 0;
+            border: 3px solid var(--c);
+            border-radius: 14px;
+            padding: 10px;
+            background: color-mix(in srgb, var(--c) 10%, transparent);
+            text-align: center
+        }
+
+        .sheet figcaption {
+            order: -1;
+            font-style: normal;
+            font-weight: bold;
+            color: var(--c);
+            margin: 0 0 8px;
+            font-size: 1.3rem
+        }
+
+        .sheet img {
+            width: 100%;
+            border-radius: 8px;
+            background: #fff
+        }
+
+        ul.aces {
+            list-style: none;
+            padding: 0
+        }
+
+        .aces li {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 2px solid var(--c);
+            background: color-mix(in srgb, var(--c) 12%, transparent)
+        }
+
+        .aces li b:first-child {
+            color: var(--c)
+        }
+
+        .aces li {
+            --c: #888
+        }
+
+        ol.steps {
+            counter-reset: s;
+            list-style: none;
+            padding: 0;
+        }
+
+        ol.steps li {
+            counter-increment: s;
+            margin: 8px 0;
+            padding: 8px 54px 8px 12px;
+            position: relative;
+            border-radius: 10px;
+            background: color-mix(in srgb, var(--ink) 6%, transparent)
+        }
+
+        ol.steps li::before {
+            content: counter(s);
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a000c0, #2a4cff);
+            color: #fff;
+            text-align: center;
+            line-height: 32px;
+            font-weight: bold
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px
+        }
+
+        .box {
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            padding: 6px 16px;
+            background: color-mix(in srgb, var(--gold) 8%, transparent)
+        }
+
+        .foot {
+            text-align: center;
+            color: var(--mut);
+            margin-top: 60px
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+
+        <header class="hero">
+            <div class="row">
+                <img class="ic" src="images/icons/Heal_2.png" width="70" height="70" alt="درمان">
+                <img class="ic" src="images/icons/Boot_2.png" width="70" height="70" alt="چکمه">
+                <img class="ic" src="images/icons/Sword_2.png" width="70" height="70" alt="شمشیر">
+                <img class="ic" src="images/icons/Staff_2.png" width="70" height="70" alt="عصا">
+                <img class="ic" src="images/icons/Shield_2.png" width="70" height="70" alt="سپر">
+                <img class="ic" src="images/icons/Barrier_2.png" width="70" height="70" alt="سپر جادویی">
+                <img class="ic" src="images/icons/Poison_2.png" width="70" height="70" alt="سم">
+                <img class="ic" src="images/icons/Orb_2.png" width="70" height="70" alt="گوی">
+            </div>
+            <h1>چورو</h1>
+            <p><b>طومار احضارشدگان</b></p>
+            <p>راهنمای رسمی قوانین و کتاب مصور راهنمای بازی - تا ۸ افسانه</p>
+        </header>
+
+        <div class="co legend"><b>📜 چگونه این کتاب را بخوانیم</b>
+            <div>
+                <div class="d-flex row center gap-15">
+                    <div class="co rem w-fit">📌 <b>یادآوری قوانین</b></div>
+                    <div class="co ex w-fit">💡 <b>مثال</b></div>
+                    <div class="co res w-fit">⚠️ <b>رفع ابهام</b></div>
+                </div>
+                <b>اصطلاحات پرکاربرد:</b> <i>خانه‌ی کارت راز</i>، <i>خانه‌ی کارت</i>، <i>خانه‌ی بازگشت</i>، <i>دروازه</i>، <i>نقطه‌ی تولد</i>، <i>دورهای عذاب</i>، <i>آسِ چکمه / درمان /
+                    شمشیر / عصا / سپر / سپر جادویی / سم / گوی</i>.
+            </div>
+        </div>
+
+        <h2>۱. 🌌 خوش‌آمدگویی و داستان</h2>
+        <p>در طول زمان و در میان جهان‌ها، افسانه‌ها از عصر خودشان ربوده و به یک میدان واحد پرتاب شدند. هیچ‌کدام خودشان انتخاب نکردند که بیایند. تنها یکی بازخواهد گشت. <b>آخرین
+                بازمانده به خانه برمی‌گردد.</b></p>
+        <p>چورو با <b>حداکثر ۸ بازیکن</b> بازی می‌شود. شما از یک صفحه‌ی طلسم‌شده عبور می‌کنید، کارت بازی می‌کنید، به رقیبان ضربه می‌زنید، آن‌ها را مسموم می‌کنید، خودتان را درمان
+            می‌کنید و از «عذابِ» خزنده جان سالم به در می‌برید.</p>
+
+        <h2>۲. 🏰 اجزا و میدان چورو</h2>
+        <table>
+            <tr>
+                <th>جزء</th>
+                <th>توضیح</th>
+            </tr>
+            <tr>
+                <td>🃏 کارت‌ها</td>
+                <td><b>۸۰ کارت</b>: از هر یک از <b>۸ نوع، ۱۰ کارت</b>، شماره‌دار از <b>۲ تا ۱۰ و آس</b></td>
+            </tr>
+            <tr>
+                <td>❓ کارت‌های راز</td>
+                <td><b>۳۰ کارت</b>: توضیحات هر کارت روی آن نوشته شده است.</td>
+            </tr>
+            <tr>
+                <td>🎲 تاس</td>
+                <td>یک تاس <b>۸ وجهی</b></td>
+            </tr>
+            <tr>
+                <td>♟️ مهره‌ها</td>
+                <td>یک مهره برای هر بازیکن</td>
+            </tr>
+            <tr>
+                <td>🗺️ صفحه</td>
+                <td>صفحه‌ی چوروی ۸ نفره</td>
+            </tr>
+            <tr>
+                <td>⏳ تایمر</td>
+                <td>پیش‌فرض <b>۱ دقیقه</b> (قابل تنظیم توسط بازیکنان)</td>
+            </tr>
+        </table>
+
+        <figure class="arena"><img src="images/ChoroBoard_8.png" alt="میدان چوروی ۸ نفره">
+            <figcaption><b>میدان چورو.</b> هشت نقطه‌ی تولد رنگی دور تا دور لبه را گرفته‌اند؛ خانه‌ی کارت راز در مرکز می‌سوزد.</figcaption>
+        </figure>
+
+        <h3>حرکت روی صفحه</h3>
+        <div class="grid2">
+            <div class="box">🔴 <b>خانه‌های تولد</b> — خانه‌های رنگیِ پُر روی لبه، یکی برای هر رنگ بازیکن. هیچکس نمی‌تواند به خانه‌های تولد بازگردد؛ فقط می‌توانید از آن‌ها خارج
+                شوید.</div>
+            <div class="box">🌀 <b>خانه‌های دروازه</b> — حلقه‌های تاریکِ چرخان در مقابل هر نقطه‌ی تولد. هر دروازه <b>یک همتای رنگی در سمت مقابل نقشه</b> دارد. <b>عبور از دروازه ۱
+                    حرکت هزینه دارد.</b></div>
+            <div class="box">⭕ <b>خانه‌های بازگشت</b> — خانه‌های توخالی با حاشیه‌ی رنگیِ بازیکن، <b>کنار دروازه‌ی نزدیک شما</b>. پس از کارت راز، شما در <b>خانه‌ی بازگشتِ رنگ
+                    خودتان</b> قرار می‌گیرید.</div>
+            <div class="box">❓ <b>خانه‌ی کارت راز</b> — تنها خانه‌ی مرکزی. فرود آمدن روی آن یک <b>کارت تصادفی می‌دهد؛ خوب یا بد، برای شما یا دیگران</b>.</div>
+            <div class="box">🃏 <b>خانه‌های کارت</b> — خانه‌های با حاشیه‌ی قراز و نماد کارت. روی یکی فرود بیایید تا <b>کارت بکشید</b>.</div>
+            <div class="box">✨ <b>خانه‌های ویژه</b> فقط <b>در پایان نوبت شما، وقتی روی آن‌ها فرود می‌آیید</b> فعال می‌شوند. عبور از رویشان هیچ کاری نمی‌کند.</div>
+        </div>
+        <p>🔗 شما <b>فقط می‌توانید روی خطوط مستقیم به خانه‌های متصل حرکت کنید</b>.</p>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div><b>رنگ‌های صفحه:</b> خانه‌ها و خطوط خاکستری، هلویی و بنفش هیچ معنای ویژه‌ای ندارند. فقط برای کنتراست بهتر با خانه‌های غیرهمسایه رنگ شده‌اند.</div>
+        </div>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div><b>خانه‌ی بازگشت</b> هیچ ویژگی خاصی ندارد؛ با آن مانند یک <b>خانه‌ی معمولی</b> رفتار کنید.</div>
+        </div>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div>فقط زمانی که در دفاع شکست می‌خورید (هنگامی که کسی در فاز نبرد به شما حمله می‌کند - بخش ۷) یا زمان‌هایی که در دفترچه توضیح داده شده، به خانه‌ی تولد بازمی‌گردید.
+            </div>
+        </div>
+
+        <h2>۳. 🃏 دست کارت و هشت نوع کارت</h2>
+        <h3>دست شما</h3>
+        <ul>
+            <li>شما <b>حداکثر ۴ کارت</b> نگه می‌دارید؛ دست شما <b>در ابتدا پر است (۴ کارت)</b>.</li>
+            <li>هنگام کشیدن در حالت حداکثر: <b>کارت جدید را نگه می‌دارید و یک کارت قدیمی را دور می‌ریزید</b>.</li>
+            <li>وقتی دسته‌ی کارت‌ها تمام شود، <b>کارت‌های استفاده‌شده دوباره به دسته برگردانده و بُر می‌خورند</b>.</li>
+        </ul>
+        <h3>هشت نوع کارت</h3>
+        <p>هر نوع <b>۱۰ کارت</b> دارد: <b>۲، ۳، ۴، ۵، ۶، ۷، ۸، ۹، ۱۰ و آس</b>. تصویر و نماد عدد زیر از برگه‌های کارت گرفته شده است.</p>
+        <table>
+            <tr>
+                <th></th>
+                <th>نوع</th>
+                <th>نماد کوچک</th>
+                <th>نقش</th>
+                <th>دسته</th>
+            </tr>
+            <tr style="--c:#2fc000">
+                <td><img class="ic" src="images/icons/Heal_2.png" width="64" height="64" alt="درمان"></td>
+                <td class="nm">❤️ درمان</td>
+                <td class="num">
+                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Heal.png" alt="درمان">
+                    </div>
+                </td>
+                <td>بازیابی جان؛ می‌تواند در برابر سم قربانی شود</td>
+                <td>—</td>
+            </tr>
+            <tr style="--c:#a000c0">
+                <td><img class="ic" src="images/icons/Boot_2.png" width="64" height="64" alt="چکمه"></td>
+                <td class="nm">👢 چکمه</td>
+                <td class="num">
+                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Boot.png" alt="چکمه">
+                    </div>
+                </td>
+                <td>حرکت؛ ‎+۱ حمله هنگام استفاده برای رسیدن به هدف</td>
+                <td>بدون نوع</td>
+            </tr>
+            <tr style="--c:#ff7a00">
+                <td><img class="ic" src="images/icons/Sword_2.png" width="64" height="64" alt="شمشیر"></td>
+                <td class="nm">🗡️ شمشیر</td>
+                <td class="num">
+                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Sword.png" alt="شمشیر">
+                    </div>
+                </td>
+                <td>حمله</td>
+                <td>فیزیکی</td>
+            </tr>
+            <tr style="--c:#ff2a10">
+                <td><img class="ic" src="images/icons/Staff_2.png" width="64" height="64" alt="عصا"></td>
+                <td class="nm">🪄 عصا</td>
+                <td class="num">
+                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Staff.png" alt="عصا">
+                    </div>
+                </td>
+                <td>حمله</td>
+                <td>جادویی</td>
+            </tr>
+            <tr style="--c:#6a58d6">
+                <td><img class="ic" src="images/icons/Shield_2.png" width="64" height="64" alt="سپر"></td>
+                <td class="nm">🛡️ سپر</td>
+                <td class="num">
+                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Shield.png" alt="سپر">
+                    </div>
+                </td>
+                <td>دفاع: کامل در برابر فیزیکی، نصف (گرد به بالا) در برابر جادویی</td>
+                <td>فیزیکی</td>
+            </tr>
+            <tr style="--c:#2a4cff">
+                <td><img class="ic" src="images/icons/Barrier_2.png" width="64" height="64" alt="سپر جادویی"></td>
+                <td class="nm">🔮 سپر جادویی</td>
+                <td class="num">
+                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Barrier.png"
+                            alt="سپر جادویی">
+                    </div>
+                </td>
+                <td>دفاع: کامل در برابر جادویی، نصف (گرد به بالا) در برابر فیزیکی</td>
+                <td>جادویی</td>
+            </tr>
+            <tr style="--c:#d8d800">
+                <td><img class="ic" src="images/icons/Poison_2.png" width="64" height="64" alt="سم"></td>
+                <td class="nm">☠️ سم</td>
+                <td class="num">
+                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Poison.png" alt="سم">
+                    </div>
+                </td>
+                <td>یک ضعف سمّی ایجاد می‌کند؛ هیچ امتیاز حمله‌ای اضافه نمی‌کند</td>
+                <td>ضعف</td>
+            </tr>
+            <tr style="--c:#cccccc">
+                <td><img class="ic" src="images/icons/Orb_2.png" width="64" height="64" alt="گوی"></td>
+                <td class="nm">💎 گوی</td>
+                <td class="num">
+                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Orb.png" alt="گوی">
+                    </div>
+                </td>
+                <td>به‌عنوان هر نوع کارتی که انتخاب کنید شمرده می‌شود</td>
+                <td>نوع انتخابی</td>
+            </tr>
+        </table>
+        <h3>💎 گوی</h3>
+        <p>یک گوی <b>به‌عنوان هر نوع کارتی که انتخاب کنید شمرده می‌شود</b>. <b>عدد هم دارد</b>، اما <b>فقط نوع انتخاب می‌شود</b>. <b>آسِ گوی</b> می‌تواند به انتخاب شما نقش <b>آسِ
+                هر کارت دیگری</b> را ایفا کند.</p>
+
+        <h2>۴. 🏁 آماده‌سازی و شرط پیروزی</h2>
+        <ol>
+            <li>یک رنگ انتخاب کنید و مهره‌تان را روی <b>نقطه‌ی تولد</b> خود بگذارید.</li>
+            <li>هر افسانه با <b>۱۵ جان</b> شروع می‌کند و می‌تواند تا <b>حداکثر ۲۵</b> درمان شود.</li>
+            <li>دسته را بُر بزنید و به هر بازیکن یک <b>دست کامل ۴ کارتی</b> بدهید.</li>
+            <li>تایمر (پیش‌فرض <b>۱ دقیقه</b>) و آستانه‌ی عذاب (پیش‌فرض <b>۱۰ دور</b>) را تنظیم کنید.</li>
+        </ol>
+        <p>🏆 <b>پیروزی:</b> <b>آخرین بازمانده</b> باشید.</p>
+        <div class="co rem"><b>📌 یادآوری قوانین</b>
+            <div>یک <b>دور</b> وقتی کامل می‌شود که <b>همه‌ی بازیکنان نوبتشان را تمام کرده باشند</b>.</div>
+        </div>
+
+        <h2>۵. 🔁 ساختار نوبت</h2>
+        <p>در نوبت خود، این مراحل را <b>به ترتیب</b> انجام دهید:</p>
+        <ol class="steps">
+            <li>🃏 اگر دستتان خالی است، <b>کارت بکشید</b>.</li>
+            <li>❤️👢 <b>یک درمان یا یک چکمه</b> استفاده کنید (نه هر دو؛ فقط <b>یکی از هر کدام</b>).</li>
+            <li>🎲 تاس ۸ وجهی را <b>بیندازید</b>.<br><small>مراحل ۲ و ۳ را می‌توان به انتخاب بازیکن <b>جابه‌جا</b> کرد.</small></li>
+            <li>👣 <b>حرکت کنید</b> و خانه‌به‌خانه بشمارید. نمی‌توانید از خانه‌های اشغال‌شده بپرید یا عبور کنید؛ از خانه‌ی کارت راز هم نمی‌توان عبور کرد.</li>
+            <li>🎯 <b>اگر بازیکنی در دسترس باشد، حمله کنید</b> — باید حمله کنید. فرود روی خانه‌ی اشغال‌شده شما را <b>۱ خانه پشت</b> آن متوقف می‌کند و حمله را آغاز می‌کند.</li>
+            <li>🗡️ <b>یک کارت حمله انتخاب کنید</b>، یا از امتیاز حمله‌ی پیش‌فرض استفاده کنید.</li>
+            <li>🛡️ <b>هر مدافع یک کارت دفاعی انتخاب می‌کند.</b></li>
+            <li>⚖️ <b>نتیجه:</b> اگر دفاع مدافع کمتر از حمله باشد، مدافع به‌اندازه‌ی اختلاف از جانش کم می‌کند و به نقطه‌ی تولدش بازمی‌گردد؛ اگر دفاع موفق باشد، مدافع سر جایش روی
+                خانه‌اش می‌ماند؛ اگر پشت خانه‌ی اشغال‌شده متوقف شدید و حمله‌تان موفق بود، <b>به خانه‌ی حالا خالی‌شده حرکت می‌کنید</b>.</li>
+            <li>🏠 <b>اثر خانه را اجرا کنید.</b></li>
+            <li>🏠 اگر <b>مدافع موفق شد</b> و شما روی خانه‌ی ویژه‌ای ایستاده‌اید، <b>دستورهای آن خانه را اجرا کنید</b>.</li>
+        </ol>
+
+        <h2>۶. 👣 حرکت</h2>
+        <ul>
+            <li>فقط روی خطوط حرکت کنید، <b>هر خانه یک واحد حرکت</b>.</li>
+            <li><b>نمی‌توانید از خانه‌های اشغال‌شده بپرید یا عبور کنید</b>؛ <b>از خانه‌ی کارت راز نمی‌توان عبور کرد</b>.</li>
+            <li><b>دروازه‌ها ۱ حرکت هزینه دارند.</b></li>
+            <li>فرود روی <b>خانه‌ی اشغال‌شده</b> شما را <b>۱ خانه پشت</b> آن متوقف می‌کند و <b>حمله را آغاز می‌کند</b>.</li>
+        </ul>
+        <h3><img class="ic" src="images/icons/Boot_2.png" width="40" height="40" alt="چکمه"> کارت‌های چکمه</h3>
+        <p>کارت‌های چکمه به شما اجازه می‌دهند <b>مثل پرواز از روی خانه‌های اشغال‌شده بگذرید</b>.</p>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div><b>پرواز با چکمه نمی‌تواند از روی خانه‌ی کارت راز بگذرد.</b></div>
+        </div>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div>اگر از روی خانه‌ی اشغال‌شده پرواز کنید و به خانه‌ی همسایه حمله کنید، به‌طوری‌که <b>خانه‌ی پشت</b> هم اشغال باشد، شما تا پایان مرحله‌ی نبرد روی <b>خانه‌ی پشتِ
+                    اشغال‌شده</b> می‌مانید؛ اگر حمله موفق شود، به مقصد حرکت می‌کنید. اما اگر حمله شکست بخورد (مدافع موفق شود)، روی خانه‌ی اشغال‌شده فرود می‌آیید و بازیکن آن خانه ۱
+                جان از دست می‌دهد و به <b>خانه‌ی تولد</b>ش می‌رود.</div>
+        </div>
+        <h3><img class="ic" src="images/icons/Boot_2.png" width="40" height="40" alt="چکمه"> پرواز آسِ چکمه</h3>
+        <p>آسِ چکمه <b>۱۰ واحد حرکت</b> محسوب می‌شود و شما <b>پرواز</b> می‌کنید: مهره‌تان را <b>هر جایی بدون شمردن مسیر</b> بگذارید.</p>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div><b>می‌توانید</b> با فرود روی خانه‌ی اشغال‌شده با آسِ چکمه حمله را آغاز کنید.</div>
+        </div>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div>اگر <b>حمله‌ی آسِ چکمه شکست بخورد</b>، مهاجم <b>به جایی که قبل از حمله بود</b> بازمی‌گردد (نه ۱ خانه پشت مدافع).</div>
+        </div>
+
+        <h2>۷. ⚔️ نبرد</h2>
+        <h3>🎯 برد حمله</h3>
+        <ul>
+            <li>اگر بازیکنی در <b>برد</b> شما باشد، <b>باید حمله کنید</b>.</li>
+            <li>برد حمله در امتداد <b>نزدیک‌ترین مسیر</b> به هدف محاسبه می‌شود.</li>
+            <li>برد حمله از <b>مقصد حرکت</b> شما محاسبه می‌شود، نه از جایی که در مرحله‌ی نبرد ایستاده‌اید.</li>
+            <li><b>آسِ عصا ۳ برد اضافه می‌کند.</b></li>
+        </ul>
+        <h3>✴️ امتیازهای حمله</h3>
+        <table>
+            <tr>
+                <th>منبع</th>
+                <th>امتیاز حمله</th>
+                <th>نوع</th>
+            </tr>
+            <tr style="--c:#666666">
+                <td>حمله‌ی پیش‌فرض</td>
+                <td><b>۱</b></td>
+                <td>بدون نوع</td>
+            </tr>
+            <tr style="--c:#a000c0">
+                <td><img class="ic" src="images/icons/Boot_2.png" width="28" height="28" alt="چکمه"> چکمه‌ی استفاده‌شده برای رسیدن به هدف</td>
+                <td>‎+ ۱</td>
+                <td>بدون نوع</td>
+            </tr>
+            <tr style="--c:#ff7a00">
+                <td><img class="ic" src="images/icons/Sword_2.png" width="28" height="28" alt="شمشیر"> کارت شمشیر</td>
+                <td>‎+ ارزش کارت</td>
+                <td>فیزیکی</td>
+            </tr>
+            <tr style="--c:#ff2a10">
+                <td><img class="ic" src="images/icons/Staff_2.png" width="28" height="28" alt="عصا"> کارت عصا</td>
+                <td>‎+ ارزش کارت</td>
+                <td>جادویی</td>
+            </tr>
+            <tr style="--c:#d8d800">
+                <td><img class="ic" src="images/icons/Poison_2.png" width="28" height="28" alt="سم"> کارت سم</td>
+                <td><b>۰</b> (امتیاز پیش‌فرض محاسبه نمی‌شود)؛ به‌جایش ضعف می‌گذارد</td>
+                <td>ضعف</td>
+            </tr>
+        </table>
+        <div class="co ex"><b>💡 مثال</b>
+            <div>استفاده از چکمه برای رسیدن به مقصد و سپس حمله با شمشیر ۶، امتیاز نهایی حمله را ۸ می‌کند.</div>
+            <div>۱ (پیش‌فرض) + ۱ (چکمه) + ۶ (شمشیر) = ۸ در کل (نوع فیزیکی)</div>
+        </div>
+        <div class="co rem"><b>📌 یادآوری قوانین</b>
+            <div><b>همه‌ی اعشار پس از محاسبه به بالا گرد می‌شوند</b> (حمله، دفاع، درمان، آسیب سم، حرکت).</div>
+        </div>
+        <div class="co ex"><b>💡 مثال</b>
+            <div>۴٫۱ می‌شود ۵.</div>
+        </div>
+        <h3>🛡️ دفاع</h3>
+        <p>هر مدافع <b>یک کارت دفاعی</b> انتخاب می‌کند. <b>دفاع موفق است اگر دفاع ≥ حمله باشد.</b></p>
+        <table>
+            <tr>
+                <th>دفاع</th>
+                <th>در برابر فیزیکی (شمشیر)</th>
+                <th>در برابر جادویی (عصا)</th>
+                <th>در برابر بدون نوع</th>
+            </tr>
+            <tr style="--c:#6a58d6">
+                <td><img class="ic" src="images/icons/Shield_2.png" width="28" height="28" alt="سپر"> <b>سپر</b></td>
+                <td>کامل</td>
+                <td><b>نصف</b> (گرد به بالا)</td>
+                <td>کامل</td>
+            </tr>
+            <tr style="--c:#2a4cff">
+                <td><img class="ic" src="images/icons/Barrier_2.png" width="28" height="28" alt="سپر جادویی"> <b>سپر جادویی</b></td>
+                <td><b>نصف</b> (گرد به بالا)</td>
+                <td>کامل</td>
+                <td>کامل</td>
+            </tr>
+        </table>
+        <p>☠️ <b>سم را نه با سپر و نه با سپر جادویی می‌توان مسدود کرد.</b></p>
+        <h3>⚖️ نتیجه</h3>
+        <ul>
+            <li><b>چند مدافع هم‌زمان دفاع می‌کنند.</b> جان <b>تا پایان همه‌ی محاسبات تغییر نمی‌کند</b>.</li>
+            <li><b>اثرهای «هنگام دفاع»</b> (مثل آسیب برگشتی آسِ سپر) <b>بعد از</b> حل حمله رخ می‌دهند (بخش ۱۱).</li>
+        </ul>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div>اگر مدافع <b>موفق</b> شود، <b>سر جایش روی خانه‌اش می‌ماند</b>. مهاجم نزدیک او می‌ایستد و مدافع می‌تواند <b>در نوبت خودش</b> به او حمله کند.</div>
+        </div>
+
+        <h2>۸. ☠️ سم و درمان</h2>
+        <h3><img class="ic" src="images/icons/Poison_2.png" width="40" height="40" alt="سم"> سم</h3>
+        <ul>
+            <li>کارت سم یک <b>ضعف سمّی</b> می‌گذارد؛ <b>هیچ امتیاز حمله‌ای اضافه نمی‌کند</b>.</li>
+            <li>مدافع می‌تواند <b>یک کارت درمان را قربانی کند تا سم را دفع کند</b>. <b>در هر دفاع فقط ۱ کارت درمان</b> قابل قربانی است و <b>مصرف می‌شود</b>. هر کارت درمانی می‌تواند
+                هر کارت سمی را دفع کند.</li>
+            <li>سم <b>پس از ۲ دور</b> آسیب می‌زند.</li>
+            <li><b>هر ضعف جداگانه ردیابی می‌شود</b>؛ ضعف‌ها <b>روی هم انباشته نمی‌شوند و تمدید نمی‌شوند</b>.</li>
+            <li><b>آسِ سم:</b> ۱۰ امتیاز سم، <b>نصف امتیاز اصلی ۱۰ (یعنی ۵) در هر نوبت، برای ۲ نوبت</b>، که <b>بلافاصله</b> شروع می‌شود (نه پس از ۲ دور)، و <b>با قربانی کردن کارت
+                    درمان قابل مسدودسازی نیست</b>.</li>
+        </ul>
+        <div class="co ex"><b>💡 مثال</b>
+            <div>قربانی کردن درمان ۳، سم ۱۰ را مسدود می‌کند.</div>
+        </div>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div><b>کارت درمانِ قربانی‌شده مصرف می‌شود</b> و <b>در هر دفاع فقط ۱ کارت درمان</b> قابل قربانی است. <b>آسِ سم</b> <b>نصف امتیاز اصلی ۱۰ (۵) در هر نوبت، برای ۲ نوبت</b>
+                آسیب می‌زند.</div>
+        </div>
+        <h3><img class="ic" src="images/icons/Heal_2.png" width="40" height="40" alt="درمان"> درمان</h3>
+        <ul>
+            <li>جان هرگز نمی‌تواند از <b>۲۵</b> بیشتر شود.</li>
+            <li>بازیکن مسموم که کارت درمانی <b>با عددی بزرگ‌تر از ضعف سم</b> استفاده کند، به همان مقدار درمان می‌شود <b>و آن ضعف را درمان می‌کند</b>.</li>
+            <li>درمان <b>هر ضعف را جداگانه بررسی می‌کند</b>: ضعف را درمان کن اگر مقدار درمان <b>بیشتر از آسیب آن ضعف</b> باشد.</li>
+            <li><b>آسِ درمان</b> ضعف‌های سم تا <b>۱۱</b> را درمان می‌کند.</li>
+        </ul>
+
+        <h2>۹. 🌟 آس‌ها</h2>
+        <p>هشت آس، یکی برای هر نوع، هرکدام به رنگ کارتش.</p>
+        <ul class="aces">
+            <li style="--c:#a000c0"><img class="ic" src="images/icons/Boot_2.png" width="44" height="44" alt="چکمه"><span><b>آسِ چکمه</b> — <b>۱۰ واحد حرکت</b> شمرده می‌شود و شما
+                    <b>پرواز</b> می‌کنید: مهره‌تان را هر جایی بدون شمردن مسیر بگذارید، بی‌آنکه هرگز نزدیک شوید ضربه بزنید.</span></li>
+            <li style="--c:#2fc000"><img class="ic" src="images/icons/Heal_2.png" width="44" height="44" alt="درمان"><span><b>آسِ درمان</b> — <b>۱۰</b> بازیابی می‌کند، سپس یک تقویت
+                    <b>۲ در هر نوبت برای ۲ نوبت</b> ترمیم می‌کند (<b>در کل ۱۴</b>).</span></li>
+            <li style="--c:#ff7a00"><img class="ic" src="images/icons/Sword_2.png" width="44" height="44" alt="شمشیر"><span><b>آسِ شمشیر</b> — <b>نصف جان دشمن به‌علاوه‌ی ۵</b> را به
+                    حمله‌تان اضافه می‌کند؛ اگر جان دشمن <b>کمتر از ۱۰</b> باشد، به‌جایش <b>۱۰</b> اضافه می‌کند.</span></li>
+            <li style="--c:#ff2a10"><img class="ic" src="images/icons/Staff_2.png" width="44" height="44" alt="عصا"><span><b>آسِ عصا</b> — <b>۱۰ امتیاز حمله</b> و <b>۳ برد</b>
+                    اضافه می‌کند.</span></li>
+            <li style="--c:#6a58d6"><img class="ic" src="images/icons/Shield_2.png" width="44" height="44" alt="سپر"><span><b>آسِ سپر</b> — <b>همه‌ی امتیازهای حمله‌ی ورودی را، بدون
+                        توجه به نوع، مسدود می‌کند</b>، <b>نصف</b> را به مهاجم برمی‌گرداند و <b>اگر آسیب برگشتی از جان مهاجم بیشتر باشد می‌تواند او را حذف کند</b>.</span></li>
+            <li style="--c:#2a4cff"><img class="ic" src="images/icons/Barrier_2.png" width="44" height="44" alt="سپر جادویی"><span><b>آسِ سپر جادویی</b> — <b>همه‌ی امتیازهای حمله‌ی
+                        ورودی را، بدون توجه به نوع، مسدود می‌کند</b> و <b>نصف امتیازهای حمله</b> را برای شما درمان می‌کند.</span></li>
+            <li style="--c:#d8d800"><img class="ic" src="images/icons/Poison_2.png" width="44" height="44" alt="سم"><span><b>آسِ سم</b> — یک <b>ضعف سمّی ۱۰ امتیازی</b> می‌گذارد که
+                    <b>نصف امتیاز اصلی ۱۰ (۵ در هر نوبت) برای ۲ نوبت</b> آسیب می‌زند، <b>بلافاصله</b> شروع می‌شود (نه پس از ۲ دور)؛ <b>با قربانی کردن کارت درمان قابل مسدودسازی
+                        نیست</b>.</span></li>
+            <li style="--c:#cccccc"><img class="ic" src="images/icons/Orb_2.png" width="44" height="44" alt="گوی"><span><b>آسِ گوی</b> — می‌تواند به انتخاب شما نقش <b>آسِ هر کارت
+                        دیگری</b> را ایفا کند.</span></li>
+        </ul>
+
+        <h2>۱۰. 🏠 خانه‌های ویژه و تعامل‌ها</h2>
+        <table>
+            <tr>
+                <th>خانه</th>
+                <th>اثر</th>
+            </tr>
+            <tr>
+                <td>❓ <b>خانه‌ی کارت راز</b></td>
+                <td>کارت تصادفی (خوب یا بد، برای شما یا دیگران)؛ سپس در <b>خانه‌ی بازگشتِ رنگ خودتان</b> قرار می‌گیرید. از آن نمی‌توان عبور کرد، حتی با پرواز چکمه.</td>
+            </tr>
+            <tr>
+                <td>🃏 <b>خانه‌ی کارت</b></td>
+                <td>یک کارت بکشید (محدودیت دست ۴ اعمال می‌شود).</td>
+            </tr>
+            <tr>
+                <td>🌀 <b>خانه‌ی دروازه</b></td>
+                <td>عبور <b>۱ حرکت</b> هزینه دارد.</td>
+            </tr>
+        </table>
+        <p>خانه‌های ویژه <b>فقط در پایان نوبت شما وقتی روی آن‌ها فرود می‌آیید</b> فعال می‌شوند. اگر مدافع موفق شود و شما روی خانه‌ی ویژه ایستاده باشید، طبق مرحله‌ی ۱۰ نوبتتان آن را
+            اجرا کنید.</p>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div>اگر کارت راز برداشتید و باید به <b>خانه‌ی بازگشت</b>تان برگردید اما بازیکن دیگری آن خانه را اشغال کرده باشد، روی او فرود می‌آیید؛ او ۱ جان از دست می‌دهد و به
+                <b>نقطه‌ی تولد</b>ش می‌رود.
+            </div>
+        </div>
+
+        <h2>۱۱. 💀 حذف، ارث‌بری کارت‌ها و پیروزی</h2>
+        <h3>چه کسی کارت‌ها را به ارث می‌برد</h3>
+        <p>کارت‌های بازیکن حذف‌شده به <b>حذف‌کننده‌ی</b> او می‌رسد:</p>
+        <ul>
+            <li><b>دفاع ناموفق:</b> حذف‌کننده <b>مهاجم</b> است.</li>
+            <li><b>اثرهای هنگام دفاع</b> (آسِ سپر یا دیگران): حذف‌کننده <b>کسی است که آسیب بیشتری زده</b>.</li>
+            <li><b>سم یا دیگر ضعف‌های آسیب‌زن:</b> حذف‌کننده <b>کسی است که در پایان نوبت بیشترین آسیب را زده</b>.</li>
+        </ul>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div><b>ترتیب رویدادها:</b> ابتدا حمله حل می‌شود و کارت‌های بازیکن حذف‌شده به مهاجم می‌رسد؛ <b>سپس</b> اثرهای هنگام دفاع رخ می‌دهند. بنابراین حذف‌کننده‌ی پاتک
+                <b>همه‌ی</b> کارت‌های مهاجم را می‌گیرد، <b>شامل کارت‌های بازیکنانِ قبلاً حذف‌شده</b>.
+            </div>
+        </div>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div><b>تساوی:</b> آسیب‌زنندگان هم‌امتیاز <b>هیچ چیزی</b> دریافت نمی‌کنند. <b>تک‌نفرِ بعدی</b> (بالاترین مجموع آسیبِ بدون تساویِ بعدی، با پرش از مجموع‌های مساوی) صاحب
+                کارت‌هاست. اگر هیچ‌کس دیگری آسیب نزده باشد، کارت‌ها <b>به هیچ‌کس</b> تعلق ندارند.</div>
+        </div>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div><b>محدودیت دست پس از نبرد:</b> حذف‌کننده <b>پس از مرحله‌ی نبرد کارت‌های اضافی را دور می‌ریزد و فقط ۴ کارت نگه می‌دارد</b>.</div>
+        </div>
+        <h3>🏆 پیروزی</h3>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div>بازی <b>بلافاصله</b> وقتی یک بازیکن باقی بماند پایان می‌یابد، احتمالاً پس از مرحله‌ی نبرد و <b>پیش از پایان نوبت آخرین بازیکن</b>. <b>مدافعان حذف‌شده هنوز اثرهای
+                    هنگام دفاع را فعال می‌کنند؛ پیروزی بلافاصله رخ می‌دهد.</b></div>
+        </div>
+
+        <h2>۱۲. ☄️ دورهای عذاب</h2>
+        <ul>
+            <li>دورهای عذاب پس از تعداد مشخصی دور آغاز می‌شوند (<b>پیش‌فرض ۱۰</b>، قابل تنظیم توسط بازیکنان).</li>
+            <li><b>در پایان هر دور عذاب، همه‌ی بازیکنان ۱ جان از دست می‌دهند</b>.</li>
+            <li>عذاب <b>نمی‌تواند حذف کند</b>: هرگز جان شما را به کمتر از <b>۱</b> نمی‌رساند.</li>
+            <li>عذاب <b>پس از همه‌ی ضعف‌های بازیکنان</b> حل می‌شود.</li>
+            <li>اگر تعداد دور از <b>دو برابر آستانه‌ی عذاب</b> بگذرد، مقدار آسیب <b>دو برابر می‌شود (۲ در هر دور)</b>.</li>
+        </ul>
+
+        <h2>۱۳. ⏳ تایمر نوبت</h2>
+        <ul>
+            <li>پیش‌فرض <b>۱ دقیقه</b> (قابل تنظیم توسط بازیکنان).</li>
+            <li>تایمر <b>درست پس از انداختن تاس</b> شروع می‌شود و تا <b>شمردن حرکت‌ها و گذاشتن مهره</b> در مقصد ادامه دارد، چه حمله آغاز شود چه نه.</li>
+            <li>اگر پیش از پایان حرکت زمان تمام شود، شما <b>در نقطه‌ی شروع می‌مانید و ۱ جان از دست می‌دهید</b> (این <b>می‌تواند شما را حذف کند</b>).</li>
+        </ul>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div>کارتی که قبلاً بازی کرده‌اید <b>مصرف شده است</b>.</div>
+        </div>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div>وقتی زمان تمام شود <b>نمی‌توانید حمله کنید</b>، اما <b>اثرهای پایان نوبت همچنان رخ می‌دهند</b> (اثر خانه، تقویت‌ها/ضعف‌ها).</div>
+        </div>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div>اگر به این شکل و <b>بدون دخالت آسیب دیگری</b> حذف شوید، کارت‌هایتان به <b>دسته‌ی کارت‌های استفاده‌شده</b> می‌رود و به هیچ‌کس تعلق ندارد.</div>
+        </div>
+        <div class="co res"><b>⚠️ رفع ابهام</b>
+            <div>انتخاب و بازی درمان یا چکمه <b>پس از انداختن تاس</b>، از زمان تایمر مصرف می‌کند.</div>
+        </div>
+
+        <h2>۱۴. 📋 برگه‌ی مرجع سریع</h2>
+        <h3>✅ چک‌لیست نوبت</h3>
+        <ul>
+            <li> ☐ اگر دست خالی است بکش</li>
+            <li> ☐ یک درمان <i>یا</i> چکمه</li>
+            <li> ☐ تاس ۸ وجهی بینداز (مراحل ۲/۳ قابل جابه‌جایی)</li>
+            <li> ☐ حرکت</li>
+            <li> ☐ اگر در دسترس است باید حمله کنی</li>
+            <li> ☐ کارت حمله یا پیش‌فرض</li>
+            <li> ☐ مدافعان انتخاب می‌کنند</li>
+            <li> ☐ محاسبه، گرد به بالا</li>
+            <li> ☐ اثرهای خانه</li>
+        </ul>
+        <h3>⚔️ برگه‌ی تقلب نبرد</h3>
+        <ul>
+            <li>حمله‌ی پیش‌فرض <b>۱</b> · با چکمه <b>۲</b> (هر دو بدون نوع) · کارت حمله: <b>ارزش + پیش‌فرض ۱</b></li>
+            <li>مسدودسازی اگر <b>دفاع ≥ حمله</b> · سپر/سپر جادویی: <b>کامل</b> در برابر نوع خودشان، <b>نصف (گرد به بالا)</b> در برابر دیگری، <b>کامل</b> در برابر بدون نوع</li>
+            <li>سم: <b>با سپر/سپر جادویی قابل مسدودسازی نیست</b>؛ با قربانی کردن <b>۱ کارت درمان در هر دفاع</b> (مصرف‌شده) دفع می‌شود، به‌جز آسِ سم</li>
+            <li><b>همه‌چیز گرد به بالا می‌شود</b></li>
+        </ul>
+        <h3>🃏 انواع کارت</h3>
+        <table>
+            <tr>
+                <th></th>
+                <th>نوع</th>
+                <th>کاربرد</th>
+            </tr>
+            <tr style="--c:#2fc000">
+                <td><img class="ic" src="images/icons/Heal_2.png" width="36" height="36" alt="درمان"></td>
+                <td class="nm">درمان</td>
+                <td>درمان / قربانی در برابر سم</td>
+            </tr>
+            <tr style="--c:#a000c0">
+                <td><img class="ic" src="images/icons/Boot_2.png" width="36" height="36" alt="چکمه"></td>
+                <td class="nm">چکمه</td>
+                <td>حرکت / ‎+۱ حمله‌ی بدون نوع</td>
+            </tr>
+            <tr style="--c:#ff7a00">
+                <td><img class="ic" src="images/icons/Sword_2.png" width="36" height="36" alt="شمشیر"></td>
+                <td class="nm">شمشیر</td>
+                <td>حمله‌ی فیزیکی</td>
+            </tr>
+            <tr style="--c:#ff2a10">
+                <td><img class="ic" src="images/icons/Staff_2.png" width="36" height="36" alt="عصا"></td>
+                <td class="nm">عصا</td>
+                <td>حمله‌ی جادویی</td>
+            </tr>
+            <tr style="--c:#6a58d6">
+                <td><img class="ic" src="images/icons/Shield_2.png" width="36" height="36" alt="سپر"></td>
+                <td class="nm">سپر</td>
+                <td>دفاع در برابر فیزیکی</td>
+            </tr>
+            <tr style="--c:#2a4cff">
+                <td><img class="ic" src="images/icons/Barrier_2.png" width="36" height="36" alt="سپر جادویی"></td>
+                <td class="nm">سپر جادویی</td>
+                <td>دفاع در برابر جادویی</td>
+            </tr>
+            <tr style="--c:#d8d800">
+                <td><img class="ic" src="images/icons/Poison_2.png" width="36" height="36" alt="سم"></td>
+                <td class="nm">سم</td>
+                <td>ضعف، آسیب پس از ۲ دور</td>
+            </tr>
+            <tr style="--c:#cccccc">
+                <td><img class="ic" src="images/icons/Orb_2.png" width="36" height="36" alt="گوی"></td>
+                <td class="nm">گوی</td>
+                <td>هر نوع</td>
+            </tr>
+        </table>
+        <h3>🌟 خلاصه‌ی آس‌ها</h3>
+        <table>
+            <tr>
+                <th></th>
+                <th>آس</th>
+                <th>اثر</th>
+            </tr>
+            <tr style="--c:#a000c0">
+                <td><img class="ic" src="images/icons/Boot_2.png" width="36" height="36" alt="چکمه"></td>
+                <td class="nm">چکمه</td>
+                <td>۱۰ واحد حرکت؛ پرواز به هر جا</td>
+            </tr>
+            <tr style="--c:#2fc000">
+                <td><img class="ic" src="images/icons/Heal_2.png" width="36" height="36" alt="درمان"></td>
+                <td class="nm">درمان</td>
+                <td>۱۰ + ۲ در هر نوبت × ۲ نوبت (در کل ۱۴)</td>
+            </tr>
+            <tr style="--c:#ff7a00">
+                <td><img class="ic" src="images/icons/Sword_2.png" width="36" height="36" alt="شمشیر"></td>
+                <td class="nm">شمشیر</td>
+                <td>‎+ نصف جان دشمن + ۵ (یا ‎+۱۰ اگر جان دشمن < ۱۰)</td>
+            </tr>
+            <tr style="--c:#ff2a10">
+                <td><img class="ic" src="images/icons/Staff_2.png" width="36" height="36" alt="عصا"></td>
+                <td class="nm">عصا</td>
+                <td>‎+۱۰ حمله، ‎+۳ برد</td>
+            </tr>
+            <tr style="--c:#6a58d6">
+                <td><img class="ic" src="images/icons/Shield_2.png" width="36" height="36" alt="سپر"></td>
+                <td class="nm">سپر</td>
+                <td>مسدودسازی کامل؛ برگرداندن نصف</td>
+            </tr>
+            <tr style="--c:#2a4cff">
+                <td><img class="ic" src="images/icons/Barrier_2.png" width="36" height="36" alt="سپر جادویی"></td>
+                <td class="nm">سپر جادویی</td>
+                <td>مسدودسازی کامل؛ درمان نصف</td>
+            </tr>
+            <tr style="--c:#d8d800">
+                <td><img class="ic" src="images/icons/Poison_2.png" width="36" height="36" alt="سم"></td>
+                <td class="nm">سم</td>
+                <td>۱۰ واحد؛ ۵ در هر نوبت برای ۲ نوبت؛ با درمان قابل مسدودسازی نیست</td>
+            </tr>
+            <tr style="--c:#cccccc">
+                <td><img class="ic" src="images/icons/Orb_2.png" width="36" height="36" alt="گوی"></td>
+                <td class="nm">گوی</td>
+                <td>نقش هر آس دیگری</td>
+            </tr>
+        </table>
+
+        <h3>🔑 اعداد کلیدی:</h3>
+        <ul>
+            <li>۸۰ کارت (۱۰ در هر نوع)</li>
+            <li>شروع با ۱۵ جان، حداکثر ۲۵</li>
+            <li>دست ۴ کارتی</li>
+            <li>تایمر ۱ دقیقه (پیش‌فرض)</li>
+            <li>عذاب پس از ۱۰ دور (پیش‌فرض)</li>
+        </ul>
+
+        <p class="foot">باشد که آخرین افسانه‌ی بازمانده راه خانه را پیدا کند.</p>
+    </main>
+</body>
+
+</html>
