@@ -5,356 +5,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Choro — The Grimoire of the Summoned</title>
-    <style>
-        :root {
-            --bg: #0e0a1f;
-            --bg2: #09041a;
-            --ink: #ece6ff;
-            --gold: #f3c86b;
-            --mut: #b7abdc;
-            color-scheme: dark
-        }
-
-        @media(prefers-color-scheme:light) {
-            :root {
-                --bg: #f6f0ff;
-                --bg2: #fff;
-                --ink: #241a45;
-                --gold: #8a5a00;
-                --mut: #5a4c86;
-                color-scheme: light
-            }
-        }
-
-        * {
-            box-sizing: border-box
-        }
-
-        body {
-            margin: 0;
-            background: radial-gradient(circle at 20% 0, var(--bg2), var(--bg) 60%);
-            color: var(--ink);
-            font: 17px/1.6 Georgia, 'Palatino Linotype', serif
-        }
-
-        main {
-            max-width: 980px;
-            margin: auto;
-            padding: 24px 20px 80px
-        }
-
-        h1,
-        h2,
-        h3 {
-            font-family: 'Palatino Linotype', Georgia, serif;
-            color: var(--gold);
-            line-height: 1.2
-        }
-
-        h2 {
-            font-size: 1.8rem;
-            border-bottom: 2px solid;
-            border-image: linear-gradient(90deg, #ff2a10, #ff7a00, #d8d800, #2fc000, #2a4cff, #a000c0, transparent) 1;
-            padding-bottom: 6px;
-            margin-top: 56px
-        }
-
-        h3 {
-            font-size: 1.2rem;
-            margin-top: 28px
-        }
-
-        .hero {
-            text-align: center;
-            padding: 36px 0 10px
-        }
-
-        .hero h1 {
-            font-size: 3.4rem;
-            margin: 0;
-            letter-spacing: .12em;
-            background: linear-gradient(90deg, #ff2a10, #ff7a00, #f3e000, #2fc000, #2a4cff, #c04cff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent
-        }
-
-        .hero p {
-            color: var(--mut);
-            margin: .2em
-        }
-
-        .hero .row img {
-            margin: 4px
-        }
-
-        .co {
-            border-left: 6px solid var(--k);
-            background: color-mix(in srgb, var(--k) 14%, transparent);
-            border-radius: 8px;
-            padding: 10px 14px;
-            margin: 14px 0
-        }
-
-        .row {
-            flex-direction: row;
-        }
-
-        .w-auto {
-            width: auto;
-        }
-
-        .w-fit {
-            width: fit-content;
-        }
-
-        .d-flex {
-            display: flex;
-        }
-
-        .d-block {
-            display: block;
-        }
-
-        .gap-15 {
-            gap: 15px;
-        }
-
-        .co b {
-            /* display: block; */
-            margin-bottom: 2px
-        }
-
-        .res {
-            --k: #2fc000
-        }
-
-        .unr {
-            --k: #ff2a10
-        }
-
-        .rem {
-            --k: #2a4cff
-        }
-
-        .ex {
-            --k: #d8b800
-        }
-
-        .legend {
-            --k: #a000c0
-        }
-
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            margin: 14px 0;
-            font-size: .95rem
-        }
-
-        th,
-        td {
-            padding: 8px 10px;
-            border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
-            text-align: left;
-            vertical-align: middle
-        }
-
-        th {
-            color: var(--gold)
-        }
-
-        tr[style] td.nm {
-            font-weight: bold;
-            color: var(--c)
-        }
-
-        tr[style] td:first-child {
-            border-left: 6px solid var(--c)
-        }
-
-        td.num {
-            font-size: 1.4rem;
-            text-align: center
-        }
-
-        .ic {
-            border-radius: 50%;
-            box-shadow: 0 0 12px color-mix(in srgb, var(--c, #888) 70%, transparent);
-            vertical-align: middle
-        }
-
-        .fit {
-            object-fit: contain;
-        }
-
-        .pad-5 {
-            padding: 5px;
-        }
-
-        .pad-l {
-            padding-left: var(--pad);
-        }
-
-        .pad-r {
-            padding-right: var(--pad);
-        }
-
-        .pad-t {
-            padding-top: var(--pad);
-        }
-
-        .pad-b {
-            padding-bottom: var(--pad);
-        }
-
-        .pad-h {
-            padding-left: var(--pad);
-            padding-right: var(--pad);
-        }
-
-        .pad-v {
-            padding-top: var(--pad);
-            padding-bottom: var(--pad);
-        }
-
-        .m-auto {
-            margin: auto;
-        }
-
-        .hero {
-            --c: #c04cff
-        }
-
-        .arena {
-            margin: 18px 0;
-            text-align: center
-        }
-
-        .arena img {
-            max-width: 100%;
-            width: 720px;
-            border: 6px double var(--gold);
-            border-radius: 18px;
-            box-shadow: 0 0 40px #a000c066;
-            background: #fff
-        }
-
-        .arena figcaption,
-        .sheet figcaption {
-            color: var(--mut);
-            font-style: italic;
-            margin-top: 8px
-        }
-
-        .sheets {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 18px
-        }
-
-        .sheet {
-            margin: 0;
-            border: 3px solid var(--c);
-            border-radius: 14px;
-            padding: 10px;
-            background: color-mix(in srgb, var(--c) 10%, transparent);
-            text-align: center
-        }
-
-        .sheet figcaption {
-            order: -1;
-            font-style: normal;
-            font-weight: bold;
-            color: var(--c);
-            margin: 0 0 8px;
-            font-size: 1.1rem
-        }
-
-        .sheet img {
-            width: 100%;
-            border-radius: 8px;
-            background: #fff
-        }
-
-        ul.aces {
-            list-style: none;
-            padding: 0
-        }
-
-        .aces li {
-            display: flex;
-            gap: 14px;
-            align-items: center;
-            margin: 10px 0;
-            padding: 10px 14px;
-            border-radius: 12px;
-            border: 2px solid var(--c);
-            background: color-mix(in srgb, var(--c) 12%, transparent)
-        }
-
-        .aces li b:first-child {
-            color: var(--c)
-        }
-
-        .aces li {
-            --c: #888
-        }
-
-        ol.steps {
-            counter-reset: s;
-            list-style: none;
-            padding: 0
-        }
-
-        ol.steps li {
-            counter-increment: s;
-            margin: 8px 0;
-            padding: 8px 12px 8px 54px;
-            position: relative;
-            border-radius: 10px;
-            background: color-mix(in srgb, var(--ink) 6%, transparent)
-        }
-
-        ol.steps li::before {
-            content: counter(s);
-            position: absolute;
-            left: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #a000c0, #2a4cff);
-            color: #fff;
-            text-align: center;
-            line-height: 32px;
-            font-weight: bold
-        }
-
-        .grid2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 14px
-        }
-
-        .box {
-            border: 2px solid var(--gold);
-            border-radius: 12px;
-            padding: 6px 16px;
-            background: color-mix(in srgb, var(--gold) 8%, transparent)
-        }
-
-        .foot {
-            text-align: center;
-            color: var(--mut);
-            margin-top: 60px
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
     <main>
+        <nav class="language-switch" aria-label="Language">
+            <label for="language-select">Language</label>
+            <select id="language-select" name="language">
+                <option value="en" selected>English</option>
+                <option value="fa">فارسی</option>
+            </select>
+        </nav>
+
 
         <header class="hero">
             <div class="row">
@@ -468,124 +132,124 @@
                 <th>Role</th>
                 <th>Type</th>
             </tr>
-            <tr style="--c:#2fc000">
+            <tr class="color-heal">
                 <td><img class="ic" src="images/icons/Heal_2.png" width="64" height="64" alt="Heal"></td>
                 <td class="nm">❤️ Heal</td>
                 <!-- <td>a glowing green gel blob with a red cross</td> -->
                 <td class="num">
-                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Heal.png" alt="Heal">
+                    <div class="ic card-art-icon"><img class="fit card-art-image" src="images/icons/Heal.png" alt="Heal">
                     </div>
                 </td>
                 <td>Restore health; can be sacrificed against Poison</td>
                 <td>—</td>
             </tr>
-            <tr style="--c:#a000c0">
+            <tr class="color-boot">
                 <td><img class="ic" src="images/icons/Boot_2.png" width="64" height="64" alt="Boot"></td>
                 <td class="nm">👢 Boot</td>
                 <!-- <td>a dark, ornate winged shoe</td> -->
                 <td class="num">
-                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Boot.png" alt="Heal">
+                    <div class="ic card-art-icon"><img class="fit card-art-image" src="images/icons/Boot.png" alt="Heal">
                     </div>
                 </td>
                 <td>Movement; +1 attack when used to reach a target</td>
                 <td>Typeless</td>
             </tr>
-            <tr style="--c:#ff7a00">
+            <tr class="color-sword">
                 <td><img class="ic" src="images/icons/Sword_2.png" width="64" height="64" alt="Sword"></td>
                 <td class="nm">🗡️ Sword</td>
                 <!-- <td>a jagged, dark red broadsword</td> -->
                 <td class="num">
-                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Sword.png" alt="Heal">
+                    <div class="ic card-art-icon"><img class="fit card-art-image" src="images/icons/Sword.png" alt="Heal">
                     </div>
                 </td>
                 <td>Attack</td>
                 <td>Physical</td>
             </tr>
-            <tr style="--c:#ff2a10">
+            <tr class="color-staff">
                 <td><img class="ic" src="images/icons/Staff_2.png" width="64" height="64" alt="Staff"></td>
                 <td class="nm">🪄 Staff</td>
                 <!-- <td>a golden-orbed staff coiled by a twisting dragon-serpent</td> -->
                 <td class="num">
-                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Staff.png" alt="Heal">
+                    <div class="ic card-art-icon"><img class="fit card-art-image" src="images/icons/Staff.png" alt="Heal">
                     </div>
                 </td>
                 <td>Attack</td>
                 <td>Magical</td>
             </tr>
-            <tr style="--c:#6a58d6">
+            <tr class="color-shield">
                 <td><img class="ic" src="images/icons/Shield_2.png" width="64" height="64" alt="Shield"></td>
                 <td class="nm">🛡️ Shield</td>
                 <!-- <td>a metallic kite shield with a blue center</td> -->
                 <td class="num">
-                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Shield.png" alt="Heal">
+                    <div class="ic card-art-icon"><img class="fit card-art-image" src="images/icons/Shield.png" alt="Heal">
                     </div>
                 </td>
                 <td>Defense: full vs Physical, half (round up) vs Magical</td>
                 <td>Physical</td>
             </tr>
-            <tr style="--c:#2a4cff">
+            <tr class="color-barrier">
                 <td><img class="ic" src="images/icons/Barrier_2.png" width="64" height="64" alt="Barrier"></td>
                 <td class="nm">🔮 Barrier</td>
                 <!-- <td>an intricate magical mandala, like a compass rose</td> -->
                 <td class="num">
-                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Barrier.png"
+                    <div class="ic card-art-icon"><img class="fit card-art-image" src="images/icons/Barrier.png"
                             alt="Heal">
                     </div>
                 </td>
                 <td>Defense: full vs Magical, half (round up) vs Physical</td>
                 <td>Magical</td>
             </tr>
-            <tr style="--c:#d8d800">
+            <tr class="color-poison">
                 <td><img class="ic" src="images/icons/Poison_2.png" width="64" height="64" alt="Poison"></td>
                 <td class="nm">☠️ Poison</td>
                 <!-- <td>a glass flask holding a skull in green liquid</td> -->
                 <td class="num">
-                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Poison.png" alt="Heal">
+                    <div class="ic card-art-icon"><img class="fit card-art-image" src="images/icons/Poison.png" alt="Heal">
                     </div>
                 </td>
                 <td>Places a poison debuff; adds no attack points</td>
                 <td>Debuff</td>
             </tr>
-            <tr style="--c:#cccccc">
+            <tr class="color-orb">
                 <td><img class="ic" src="images/icons/Orb_2.png" width="64" height="64" alt="Orb"></td>
-                <td class="nm">💎 Orb</td>
+                <td class="nm">🔮 Orb</td>
                 <!-- <td>a multicolored, swirling cosmic orb</td> -->
                 <td class="num">
-                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Orb.png" alt="Heal">
+                    <div class="ic card-art-icon"><img class="fit card-art-image" src="images/icons/Orb.png" alt="Heal">
                     </div>
                 </td>
                 <td>Counts as any card type you choose</td>
                 <td>Chosen type</td>
             </tr>
         </table>
-        <h3>💎 The Orb</h3>
+        <h3>🔮 The Orb</h3>
         <p>An Orb <b>counts as any card type you choose</b>. It <b>carries a number too</b>; <b>only the type is chosen</b>. The <b>Ace of Orb</b> can act as the Ace
             of <b>any other card</b>, by your choice.</p>
         <!-- <h3>The Card Sheets</h3> -->
         <!-- <div class="sheets">
-            <figure class="sheet" style="--c:#2fc000">
+            <figure class="sheet color-heal">
                 <figcaption>❤️ Heal Cards</figcaption>[Insert Heal Card Sheet Image Here]<img src="cards/Heal_Cards.jpg" alt="Heal card sheet">
             </figure>
-            <figure class="sheet" style="--c:#a000c0">
+            <figure class="sheet color-boot">
                 <figcaption>👢 Boot Cards</figcaption>[Insert Boot Card Sheet Image Here]<img src="cards/Boot_Cards.jpg" alt="Boot card sheet">
             </figure>
-            <figure class="sheet" style="--c:#ff7a00">
+            <figure class="sheet color-sword">
                 <figcaption>🗡️ Sword Cards</figcaption>[Insert Sword Card Sheet Image Here]<img src="cards/Sword_Cards.jpg" alt="Sword card sheet">
             </figure>
-            <figure class="sheet" style="--c:#ff2a10">
+            <figure class="sheet color-staff">
                 <figcaption>🪄 Staff Cards</figcaption>[Insert Staff Card Sheet Image Here]<img src="cards/Staff_Cards.jpg" alt="Staff card sheet">
             </figure>
-            <figure class="sheet" style="--c:#6a58d6">
+            <figure class="sheet color-shield">
                 <figcaption>🛡️ Shield Cards</figcaption>[Insert Shield Card Sheet Image Here]<img src="cards/Shield_Cards.jpg" alt="Shield card sheet">
             </figure>
-            <figure class="sheet" style="--c:#2a4cff">
+            <figure class="sheet color-barrier">
                 <figcaption>🔮 Barrier Cards</figcaption>[Insert Barrier Card Sheet Image Here]<img src="cards/Barrier_Cards.jpg" alt="Barrier card sheet">
             </figure>
-            <figure class="sheet" style="--c:#d8d800">
+            <figure class="sheet color-poison">
                 <figcaption>☠️ Poison Cards</figcaption>[Insert Poison Card Sheet Image Here]<img src="cards/Poison_Cards.jpg" alt="Poison card sheet">
             </figure>
-            <figure class="sheet" style="--c:#cccccc">
-                <figcaption>💎 Orb Cards</figcaption>[Insert Orb Card Sheet Image Here]<img src="cards/Orb_Cards.jpg" alt="Orb card sheet">
+            <figure class="sheet color-orb">
+                <figcaption>🔮 Orb Cards</figcaption>[Insert Orb Card Sheet Image Here]<img src="cards/Orb_Cards.jpg" alt="Orb card sheet">
             </figure>
         </div> -->
 
@@ -659,27 +323,27 @@
                 <th>Attack points</th>
                 <th>Type</th>
             </tr>
-            <tr style="--c:#666666">
+            <tr class="color-neutral">
                 <td>Default attack</td>
                 <td><b>1</b></td>
                 <td>Typeless</td>
             </tr>
-            <tr style="--c:#a000c0">
+            <tr class="color-boot">
                 <td><img class="ic" src="images/icons/Boot_2.png" width="28" height="28" alt="Boot"> Boot used to reach the target</td>
                 <td>+ 1</td>
                 <td>Typeless</td>
             </tr>
-            <tr style="--c:#ff7a00">
+            <tr class="color-sword">
                 <td><img class="ic" src="images/icons/Sword_2.png" width="28" height="28" alt="Sword"> Sword card</td>
                 <td>+ Card value</td>
                 <td>Physical</td>
             </tr>
-            <tr style="--c:#ff2a10">
+            <tr class="color-staff">
                 <td><img class="ic" src="images/icons/Staff_2.png" width="28" height="28" alt="Staff"> Staff card</td>
                 <td>+ Card value</td>
                 <td>Magical</td>
             </tr>
-            <tr style="--c:#d8d800">
+            <tr class="color-poison">
                 <td><img class="ic" src="images/icons/Poison_2.png" width="28" height="28" alt="Poison"> Poison card</td>
                 <td><b>0</b> (no default attack points calculates); places a debuff instead</td>
                 <td>Debuff</td>
@@ -708,13 +372,13 @@
                 <th>vs Magical (Staff)</th>
                 <th>vs Typeless</th>
             </tr>
-            <tr style="--c:#6a58d6">
+            <tr class="color-shield">
                 <td><img class="ic" src="images/icons/Shield_2.png" width="28" height="28" alt="Shield"> <b>Shield</b></td>
                 <td>Full</td>
                 <td><b>Half</b> (round up)</td>
                 <td>Full</td>
             </tr>
-            <tr style="--c:#2a4cff">
+            <tr class="color-barrier">
                 <td><img class="ic" src="images/icons/Barrier_2.png" width="28" height="28" alt="Barrier"> <b>Barrier</b></td>
                 <td><b>Half</b> (round up)</td>
                 <td>Full</td>
@@ -762,29 +426,29 @@
         <h2>9. 🌟 The Aces</h2>
         <p>Eight Aces, one per type, each colored to its card.</p>
         <ul class="aces">
-            <li style="--c:#a000c0"><img class="ic" src="images/icons/Boot_2.png" width="44" height="44" alt="Boot"><span><b>Ace of Boot</b> — counts as <b>10 move points</b>, and
+            <li class="color-boot"><img class="ic" src="images/icons/Boot_2.png" width="44" height="44" alt="Boot"><span><b>Ace of Boot</b> — counts as <b>10 move points</b>, and
                     you
                     <b>fly</b>: place your piece anywhere without counting the path, striking without ever approaching.</span></li>
-            <li style="--c:#2fc000"><img class="ic" src="images/icons/Heal_2.png" width="44" height="44" alt="Heal"><span><b>Ace of Heal</b> — restores <b>10</b>, then a buff mends
+            <li class="color-heal"><img class="ic" src="images/icons/Heal_2.png" width="44" height="44" alt="Heal"><span><b>Ace of Heal</b> — restores <b>10</b>, then a buff mends
                     <b>2
                         per turn for 2 turns</b> (<b>14 total</b>).</span></li>
-            <li style="--c:#ff7a00"><img class="ic" src="images/icons/Sword_2.png" width="44" height="44" alt="Sword"><span><b>Ace of Sword</b> — adds <b>half the enemy’s health
+            <li class="color-sword"><img class="ic" src="images/icons/Sword_2.png" width="44" height="44" alt="Sword"><span><b>Ace of Sword</b> — adds <b>half the enemy’s health
                         plus
                         5</b> to your attack; if the enemy’s health is <b>below 10</b>, it adds <b>10</b> instead.</span></li>
-            <li style="--c:#ff2a10"><img class="ic" src="images/icons/Staff_2.png" width="44" height="44" alt="Staff"><span><b>Ace of Staff</b> — adds <b>10 attack points</b> and
+            <li class="color-staff"><img class="ic" src="images/icons/Staff_2.png" width="44" height="44" alt="Staff"><span><b>Ace of Staff</b> — adds <b>10 attack points</b> and
                     <b>3
                         range</b>.</span></li>
-            <li style="--c:#6a58d6"><img class="ic" src="images/icons/Shield_2.png" width="44" height="44" alt="Shield"><span><b>Ace of Shield</b> — <b>blocks all incoming attack
+            <li class="color-shield"><img class="ic" src="images/icons/Shield_2.png" width="44" height="44" alt="Shield"><span><b>Ace of Shield</b> — <b>blocks all incoming attack
                         points,
                         regardless of type</b>, <b>returns half</b> to the attacker, and <b>can eliminate the attacker</b> if the returned damage exceeds their health.</span></li>
-            <li style="--c:#2a4cff"><img class="ic" src="images/icons/Barrier_2.png" width="44" height="44" alt="Barrier"><span><b>Ace of Barrier</b> — <b>blocks all incoming
+            <li class="color-barrier"><img class="ic" src="images/icons/Barrier_2.png" width="44" height="44" alt="Barrier"><span><b>Ace of Barrier</b> — <b>blocks all incoming
                         attack points,
                         regardless of type</b>, and <b>heals you for half</b> the attack points.</span></li>
-            <li style="--c:#d8d800"><img class="ic" src="images/icons/Poison_2.png" width="44" height="44" alt="Poison"><span><b>Ace of Poison</b> — places a <b>10-point poison
+            <li class="color-poison"><img class="ic" src="images/icons/Poison_2.png" width="44" height="44" alt="Poison"><span><b>Ace of Poison</b> — places a <b>10-point poison
                         debuff</b>
                     dealing <b>half of the original 10 points (5 each turn) for 2 turns</b>, starting immediately (not after 2 turns); <b>cannot be blocked by sacrificing Heal
                         cards</b>.</span></li>
-            <li style="--c:#cccccc"><img class="ic" src="images/icons/Orb_2.png" width="44" height="44" alt="Orb"><span><b>Ace of Orb</b> — may act as <b>the Ace of
+            <li class="color-orb"><img class="ic" src="images/icons/Orb_2.png" width="44" height="44" alt="Orb"><span><b>Ace of Orb</b> — may act as <b>the Ace of
                         any other card</b>, by your choice.</span></li>
         </ul>
 
@@ -895,42 +559,42 @@
                 <th>Type</th>
                 <th>Use</th>
             </tr>
-            <tr style="--c:#2fc000">
+            <tr class="color-heal">
                 <td><img class="ic" src="images/icons/Heal_2.png" width="36" height="36" alt="Heal"></td>
                 <td class="nm">Heal</td>
                 <td>Heal / sacrifice vs Poison</td>
             </tr>
-            <tr style="--c:#a000c0">
+            <tr class="color-boot">
                 <td><img class="ic" src="images/icons/Boot_2.png" width="36" height="36" alt="Boot"></td>
                 <td class="nm">Boot</td>
                 <td>Move / +1 typeless attack</td>
             </tr>
-            <tr style="--c:#ff7a00">
+            <tr class="color-sword">
                 <td><img class="ic" src="images/icons/Sword_2.png" width="36" height="36" alt="Sword"></td>
                 <td class="nm">Sword</td>
                 <td>Physical attack</td>
             </tr>
-            <tr style="--c:#ff2a10">
+            <tr class="color-staff">
                 <td><img class="ic" src="images/icons/Staff_2.png" width="36" height="36" alt="Staff"></td>
                 <td class="nm">Staff</td>
                 <td>Magical attack</td>
             </tr>
-            <tr style="--c:#6a58d6">
+            <tr class="color-shield">
                 <td><img class="ic" src="images/icons/Shield_2.png" width="36" height="36" alt="Shield"></td>
                 <td class="nm">Shield</td>
                 <td>Defends Physical</td>
             </tr>
-            <tr style="--c:#2a4cff">
+            <tr class="color-barrier">
                 <td><img class="ic" src="images/icons/Barrier_2.png" width="36" height="36" alt="Barrier"></td>
                 <td class="nm">Barrier</td>
                 <td>Defends Magical</td>
             </tr>
-            <tr style="--c:#d8d800">
+            <tr class="color-poison">
                 <td><img class="ic" src="images/icons/Poison_2.png" width="36" height="36" alt="Poison"></td>
                 <td class="nm">Poison</td>
                 <td>Debuff, damage after 2 rounds</td>
             </tr>
-            <tr style="--c:#cccccc">
+            <tr class="color-orb">
                 <td><img class="ic" src="images/icons/Orb_2.png" width="36" height="36" alt="Orb"></td>
                 <td class="nm">Orb</td>
                 <td>Any type</td>
@@ -943,42 +607,42 @@
                 <th>Ace</th>
                 <th>Effect</th>
             </tr>
-            <tr style="--c:#a000c0">
+            <tr class="color-boot">
                 <td><img class="ic" src="images/icons/Boot_2.png" width="36" height="36" alt="Boot"></td>
                 <td class="nm">Boot</td>
                 <td>10 move points; fly anywhere</td>
             </tr>
-            <tr style="--c:#2fc000">
+            <tr class="color-heal">
                 <td><img class="ic" src="images/icons/Heal_2.png" width="36" height="36" alt="Heal"></td>
                 <td class="nm">Heal</td>
                 <td>10 + 2/turn × 2 turns (14 in total)</td>
             </tr>
-            <tr style="--c:#ff7a00">
+            <tr class="color-sword">
                 <td><img class="ic" src="images/icons/Sword_2.png" width="36" height="36" alt="Sword"></td>
                 <td class="nm">Sword</td>
                 <td>+ half enemy HP + 5 (or +10 if enemy HP < 10)</td>
             </tr>
-            <tr style="--c:#ff2a10">
+            <tr class="color-staff">
                 <td><img class="ic" src="images/icons/Staff_2.png" width="36" height="36" alt="Staff"></td>
                 <td class="nm">Staff</td>
                 <td>+10 attack, +3 range</td>
             </tr>
-            <tr style="--c:#6a58d6">
+            <tr class="color-shield">
                 <td><img class="ic" src="images/icons/Shield_2.png" width="36" height="36" alt="Shield"></td>
                 <td class="nm">Shield</td>
                 <td>Block all; return half</td>
             </tr>
-            <tr style="--c:#2a4cff">
+            <tr class="color-barrier">
                 <td><img class="ic" src="images/icons/Barrier_2.png" width="36" height="36" alt="Barrier"></td>
                 <td class="nm">Barrier</td>
                 <td>Block all; heal half</td>
             </tr>
-            <tr style="--c:#d8d800">
+            <tr class="color-poison">
                 <td><img class="ic" src="images/icons/Poison_2.png" width="36" height="36" alt="Poison"></td>
                 <td class="nm">Poison</td>
                 <td>10 pts; 5 per turn for 2 turns; unblockable by Heal</td>
             </tr>
-            <tr style="--c:#cccccc">
+            <tr class="color-orb">
                 <td><img class="ic" src="images/icons/Orb_2.png" width="36" height="36" alt="Orb"></td>
                 <td class="nm">Orb</td>
                 <td>Acts as any Ace</td>

@@ -87,5 +87,7 @@
   "rules/images/icons/Sword_2.png",
   "rules/index.html",
   "rules/index_fa.html",
+  "rules/script.js",
+  "rules/style.css",
   "version.json"
 ]

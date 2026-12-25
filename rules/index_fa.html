@@ -4,362 +4,20 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Choro — The Grimoire of the Summoned</title>
-    <style>
-        @font-face {
-            font-family: 'IranSans';
-            src: url('fonts/IranSansX_Regular.ttf') format('truetype');
-        }
-
-        :root {
-            --bg: #0e0a1f;
-            --bg2: #09041a;
-            --ink: #ece6ff;
-            --gold: #f3c86b;
-            --mut: #b7abdc;
-            color-scheme: dark
-        }
-
-        @media(prefers-color-scheme:light) {
-            :root {
-                --bg: #f6f0ff;
-                --bg2: #fff;
-                --ink: #241a45;
-                --gold: #8a5a00;
-                --mut: #5a4c86;
-                color-scheme: light
-            }
-        }
-
-        * {
-            box-sizing: border-box
-        }
-
-        body {
-            margin: 0;
-            background: radial-gradient(circle at 20% 0, var(--bg2), var(--bg) 60%);
-            color: var(--ink);
-            font: 18px/1.6 IranSans, 'Palatino Linotype', serif
-        }
-
-        main {
-            max-width: 980px;
-            margin: auto;
-            padding: 24px 20px 80px
-        }
-
-        h1,
-        h2,
-        h3 {
-            font-family: IranSans, 'Palatino Linotype', serif;
-            color: var(--gold);
-            line-height: 1.2
-        }
-
-        h2 {
-            font-size: 2rem;
-            border-bottom: 2px solid;
-            border-image: linear-gradient(-90deg, #ff2a10, #ff7a00, #d8d800, #2fc000, #2a4cff, #a000c0, transparent) 1;
-            padding-bottom: 6px;
-            margin-top: 56px
-        }
-
-        h3 {
-            font-size: 1.4rem;
-            margin-top: 28px
-        }
-
-        .hero {
-            text-align: center;
-            padding: 36px 0 10px
-        }
-
-        .hero h1 {
-            font-size: 3.6rem;
-            margin: 0;
-            letter-spacing: .12em;
-            background: linear-gradient(90deg, #ff2a10, #ff7a00, #f3e000, #2fc000, #2a4cff, #c04cff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent
-        }
-
-        .hero p {
-            color: var(--mut);
-            margin: .2em
-        }
-
-        .hero .row img {
-            margin: 4px
-        }
-
-        .co {
-            border-right: 6px solid var(--k);
-            background: color-mix(in srgb, var(--k) 14%, transparent);
-            border-radius: 8px;
-            padding: 10px 14px;
-            margin: 14px 0
-        }
-
-        .row {
-            flex-direction: row;
-        }
-
-        .w-auto {
-            width: auto;
-        }
-
-        .w-fit {
-            width: fit-content;
-        }
-
-        .d-flex {
-            display: flex;
-        }
-
-        .d-block {
-            display: block;
-        }
-
-        .gap-15 {
-            gap: 15px;
-        }
-
-        .co b {
-            /* display: block; */
-            margin-bottom: 2px
-        }
-
-        .res {
-            --k: #2fc000
-        }
-
-        .unr {
-            --k: #ff2a10
-        }
-
-        .rem {
-            --k: #2a4cff
-        }
-
-        .ex {
-            --k: #d8b800
-        }
-
-        .legend {
-            --k: #a000c0
-        }
-
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            margin: 14px 0;
-            font-size: 1.15rem
-        }
-
-        th,
-        td {
-            padding: 8px 10px;
-            border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
-            text-align: right;
-            vertical-align: middle
-        }
-
-        th {
-            color: var(--gold)
-        }
-
-        tr[style] td.nm {
-            font-weight: bold;
-            color: var(--c)
-        }
-
-        tr[style] td:first-child {
-            border-right: 6px solid var(--c)
-        }
-
-        td.num {
-            font-size: 1.6rem;
-            text-align: center
-        }
-
-        .ic {
-            border-radius: 50%;
-            box-shadow: 0 0 12px color-mix(in srgb, var(--c, #888) 70%, transparent);
-            vertical-align: middle
-        }
-
-        .fit {
-            object-fit: contain;
-        }
-
-        .pad-5 {
-            padding: 5px;
-        }
-
-        .pad-l {
-            padding-left: var(--pad);
-        }
-
-        .pad-r {
-            padding-right: var(--pad);
-        }
-
-        .pad-t {
-            padding-top: var(--pad);
-        }
-
-        .pad-b {
-            padding-bottom: var(--pad);
-        }
-
-        .pad-h {
-            padding-left: var(--pad);
-            padding-right: var(--pad);
-        }
-
-        .pad-v {
-            padding-top: var(--pad);
-            padding-bottom: var(--pad);
-        }
-
-        .m-auto {
-            margin: auto;
-        }
-
-        .hero {
-            --c: #c04cff
-        }
-
-        .arena {
-            margin: 18px 0;
-            text-align: center
-        }
-
-        .arena img {
-            max-width: 100%;
-            width: 720px;
-            border: 6px double var(--gold);
-            border-radius: 18px;
-            box-shadow: 0 0 40px #a000c066;
-            background: #fff
-        }
-
-        .arena figcaption,
-        .sheet figcaption {
-            color: var(--mut);
-            font-style: italic;
-            margin-top: 8px
-        }
-
-        .sheets {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 18px
-        }
-
-        .sheet {
-            margin: 0;
-            border: 3px solid var(--c);
-            border-radius: 14px;
-            padding: 10px;
-            background: color-mix(in srgb, var(--c) 10%, transparent);
-            text-align: center
-        }
-
-        .sheet figcaption {
-            order: -1;
-            font-style: normal;
-            font-weight: bold;
-            color: var(--c);
-            margin: 0 0 8px;
-            font-size: 1.3rem
-        }
-
-        .sheet img {
-            width: 100%;
-            border-radius: 8px;
-            background: #fff
-        }
-
-        ul.aces {
-            list-style: none;
-            padding: 0
-        }
-
-        .aces li {
-            display: flex;
-            gap: 14px;
-            align-items: center;
-            margin: 10px 0;
-            padding: 10px 14px;
-            border-radius: 12px;
-            border: 2px solid var(--c);
-            background: color-mix(in srgb, var(--c) 12%, transparent)
-        }
-
-        .aces li b:first-child {
-            color: var(--c)
-        }
-
-        .aces li {
-            --c: #888
-        }
-
-        ol.steps {
-            counter-reset: s;
-            list-style: none;
-            padding: 0;
-        }
-
-        ol.steps li {
-            counter-increment: s;
-            margin: 8px 0;
-            padding: 8px 54px 8px 12px;
-            position: relative;
-            border-radius: 10px;
-            background: color-mix(in srgb, var(--ink) 6%, transparent)
-        }
-
-        ol.steps li::before {
-            content: counter(s);
-            position: absolute;
-            right: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #a000c0, #2a4cff);
-            color: #fff;
-            text-align: center;
-            line-height: 32px;
-            font-weight: bold
-        }
-
-        .grid2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 14px
-        }
-
-        .box {
-            border: 2px solid var(--gold);
-            border-radius: 12px;
-            padding: 6px 16px;
-            background: color-mix(in srgb, var(--gold) 8%, transparent)
-        }
-
-        .foot {
-            text-align: center;
-            color: var(--mut);
-            margin-top: 60px
-        }
-    </style>
+    <title>چورو — طومار احضارشدگان</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
     <main>
+        <nav class="language-switch" aria-label="زبان">
+            <label for="language-select">زبان</label>
+            <select id="language-select" name="language">
+                <option value="en">English</option>
+                <option value="fa" selected>فارسی</option>
+            </select>
+        </nav>
 
         <header class="hero">
             <div class="row">
@@ -472,82 +130,82 @@
                 <th>نقش</th>
                 <th>دسته</th>
             </tr>
-            <tr style="--c:#2fc000">
+            <tr class="color-heal">
                 <td><img class="ic" src="images/icons/Heal_2.png" width="64" height="64" alt="درمان"></td>
                 <td class="nm">❤️ درمان</td>
                 <td class="num">
-                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Heal.png" alt="درمان">
+                    <div class="ic card-art-icon"><img class="fit card-art-image" src="images/icons/Heal.png" alt="درمان">
                     </div>
                 </td>
                 <td>بازیابی جان؛ می‌تواند در برابر سم قربانی شود</td>
                 <td>—</td>
             </tr>
-            <tr style="--c:#a000c0">
+            <tr class="color-boot">
                 <td><img class="ic" src="images/icons/Boot_2.png" width="64" height="64" alt="چکمه"></td>
                 <td class="nm">👢 چکمه</td>
                 <td class="num">
-                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Boot.png" alt="چکمه">
+                    <div class="ic card-art-icon"><img class="fit card-art-image" src="images/icons/Boot.png" alt="چکمه">
                     </div>
                 </td>
                 <td>حرکت؛ ‎+۱ حمله هنگام استفاده برای رسیدن به هدف</td>
                 <td>بدون نوع</td>
             </tr>
-            <tr style="--c:#ff7a00">
+            <tr class="color-sword">
                 <td><img class="ic" src="images/icons/Sword_2.png" width="64" height="64" alt="شمشیر"></td>
                 <td class="nm">🗡️ شمشیر</td>
                 <td class="num">
-                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Sword.png" alt="شمشیر">
+                    <div class="ic card-art-icon"><img class="fit card-art-image" src="images/icons/Sword.png" alt="شمشیر">
                     </div>
                 </td>
                 <td>حمله</td>
                 <td>فیزیکی</td>
             </tr>
-            <tr style="--c:#ff2a10">
+            <tr class="color-staff">
                 <td><img class="ic" src="images/icons/Staff_2.png" width="64" height="64" alt="عصا"></td>
                 <td class="nm">🪄 عصا</td>
                 <td class="num">
-                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Staff.png" alt="عصا">
+                    <div class="ic card-art-icon"><img class="fit card-art-image" src="images/icons/Staff.png" alt="عصا">
                     </div>
                 </td>
                 <td>حمله</td>
                 <td>جادویی</td>
             </tr>
-            <tr style="--c:#6a58d6">
+            <tr class="color-shield">
                 <td><img class="ic" src="images/icons/Shield_2.png" width="64" height="64" alt="سپر"></td>
                 <td class="nm">🛡️ سپر</td>
                 <td class="num">
-                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Shield.png" alt="سپر">
+                    <div class="ic card-art-icon"><img class="fit card-art-image" src="images/icons/Shield.png" alt="سپر">
                     </div>
                 </td>
                 <td>دفاع: کامل در برابر فیزیکی، نصف (گرد به بالا) در برابر جادویی</td>
                 <td>فیزیکی</td>
             </tr>
-            <tr style="--c:#2a4cff">
+            <tr class="color-barrier">
                 <td><img class="ic" src="images/icons/Barrier_2.png" width="64" height="64" alt="سپر جادویی"></td>
                 <td class="nm">🔮 سپر جادویی</td>
                 <td class="num">
-                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Barrier.png"
+                    <div class="ic card-art-icon"><img class="fit card-art-image" src="images/icons/Barrier.png"
                             alt="سپر جادویی">
                     </div>
                 </td>
                 <td>دفاع: کامل در برابر جادویی، نصف (گرد به بالا) در برابر فیزیکی</td>
                 <td>جادویی</td>
             </tr>
-            <tr style="--c:#d8d800">
+            <tr class="color-poison">
                 <td><img class="ic" src="images/icons/Poison_2.png" width="64" height="64" alt="سم"></td>
                 <td class="nm">☠️ سم</td>
                 <td class="num">
-                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Poison.png" alt="سم">
+                    <div class="ic card-art-icon"><img class="fit card-art-image" src="images/icons/Poison.png" alt="سم">
                     </div>
                 </td>
                 <td>یک ضعف سمّی ایجاد می‌کند؛ هیچ امتیاز حمله‌ای اضافه نمی‌کند</td>
                 <td>ضعف</td>
             </tr>
-            <tr style="--c:#cccccc">
+            <tr class="color-orb">
                 <td><img class="ic" src="images/icons/Orb_2.png" width="64" height="64" alt="گوی"></td>
                 <td class="nm">💎 گوی</td>
                 <td class="num">
-                    <div class="ic pad-5" style="width: 64px; height: 64px;"><img class="fit m-auto" style="display: block; height: 100%;" src="images/icons/Orb.png" alt="گوی">
+                    <div class="ic card-art-icon"><img class="fit card-art-image" src="images/icons/Orb.png" alt="گوی">
                     </div>
                 </td>
                 <td>به‌عنوان هر نوع کارتی که انتخاب کنید شمرده می‌شود</td>
@@ -627,27 +285,27 @@
                 <th>امتیاز حمله</th>
                 <th>نوع</th>
             </tr>
-            <tr style="--c:#666666">
+            <tr class="color-neutral">
                 <td>حمله‌ی پیش‌فرض</td>
                 <td><b>۱</b></td>
                 <td>بدون نوع</td>
             </tr>
-            <tr style="--c:#a000c0">
+            <tr class="color-boot">
                 <td><img class="ic" src="images/icons/Boot_2.png" width="28" height="28" alt="چکمه"> چکمه‌ی استفاده‌شده برای رسیدن به هدف</td>
                 <td>‎+ ۱</td>
                 <td>بدون نوع</td>
             </tr>
-            <tr style="--c:#ff7a00">
+            <tr class="color-sword">
                 <td><img class="ic" src="images/icons/Sword_2.png" width="28" height="28" alt="شمشیر"> کارت شمشیر</td>
                 <td>‎+ ارزش کارت</td>
                 <td>فیزیکی</td>
             </tr>
-            <tr style="--c:#ff2a10">
+            <tr class="color-staff">
                 <td><img class="ic" src="images/icons/Staff_2.png" width="28" height="28" alt="عصا"> کارت عصا</td>
                 <td>‎+ ارزش کارت</td>
                 <td>جادویی</td>
             </tr>
-            <tr style="--c:#d8d800">
+            <tr class="color-poison">
                 <td><img class="ic" src="images/icons/Poison_2.png" width="28" height="28" alt="سم"> کارت سم</td>
                 <td><b>۰</b> (امتیاز پیش‌فرض محاسبه نمی‌شود)؛ به‌جایش ضعف می‌گذارد</td>
                 <td>ضعف</td>
@@ -672,13 +330,13 @@
                 <th>در برابر جادویی (عصا)</th>
                 <th>در برابر بدون نوع</th>
             </tr>
-            <tr style="--c:#6a58d6">
+            <tr class="color-shield">
                 <td><img class="ic" src="images/icons/Shield_2.png" width="28" height="28" alt="سپر"> <b>سپر</b></td>
                 <td>کامل</td>
                 <td><b>نصف</b> (گرد به بالا)</td>
                 <td>کامل</td>
             </tr>
-            <tr style="--c:#2a4cff">
+            <tr class="color-barrier">
                 <td><img class="ic" src="images/icons/Barrier_2.png" width="28" height="28" alt="سپر جادویی"> <b>سپر جادویی</b></td>
                 <td><b>نصف</b> (گرد به بالا)</td>
                 <td>کامل</td>
@@ -724,22 +382,22 @@
         <h2>۹. 🌟 آس‌ها</h2>
         <p>هشت آس، یکی برای هر نوع، هرکدام به رنگ کارتش.</p>
         <ul class="aces">
-            <li style="--c:#a000c0"><img class="ic" src="images/icons/Boot_2.png" width="44" height="44" alt="چکمه"><span><b>آسِ چکمه</b> — <b>۱۰ واحد حرکت</b> شمرده می‌شود و شما
+            <li class="color-boot"><img class="ic" src="images/icons/Boot_2.png" width="44" height="44" alt="چکمه"><span><b>آسِ چکمه</b> — <b>۱۰ واحد حرکت</b> شمرده می‌شود و شما
                     <b>پرواز</b> می‌کنید: مهره‌تان را هر جایی بدون شمردن مسیر بگذارید، بی‌آنکه هرگز نزدیک شوید ضربه بزنید.</span></li>
-            <li style="--c:#2fc000"><img class="ic" src="images/icons/Heal_2.png" width="44" height="44" alt="درمان"><span><b>آسِ درمان</b> — <b>۱۰</b> بازیابی می‌کند، سپس یک تقویت
+            <li class="color-heal"><img class="ic" src="images/icons/Heal_2.png" width="44" height="44" alt="درمان"><span><b>آسِ درمان</b> — <b>۱۰</b> بازیابی می‌کند، سپس یک تقویت
                     <b>۲ در هر نوبت برای ۲ نوبت</b> ترمیم می‌کند (<b>در کل ۱۴</b>).</span></li>
-            <li style="--c:#ff7a00"><img class="ic" src="images/icons/Sword_2.png" width="44" height="44" alt="شمشیر"><span><b>آسِ شمشیر</b> — <b>نصف جان دشمن به‌علاوه‌ی ۵</b> را به
+            <li class="color-sword"><img class="ic" src="images/icons/Sword_2.png" width="44" height="44" alt="شمشیر"><span><b>آسِ شمشیر</b> — <b>نصف جان دشمن به‌علاوه‌ی ۵</b> را به
                     حمله‌تان اضافه می‌کند؛ اگر جان دشمن <b>کمتر از ۱۰</b> باشد، به‌جایش <b>۱۰</b> اضافه می‌کند.</span></li>
-            <li style="--c:#ff2a10"><img class="ic" src="images/icons/Staff_2.png" width="44" height="44" alt="عصا"><span><b>آسِ عصا</b> — <b>۱۰ امتیاز حمله</b> و <b>۳ برد</b>
+            <li class="color-staff"><img class="ic" src="images/icons/Staff_2.png" width="44" height="44" alt="عصا"><span><b>آسِ عصا</b> — <b>۱۰ امتیاز حمله</b> و <b>۳ برد</b>
                     اضافه می‌کند.</span></li>
-            <li style="--c:#6a58d6"><img class="ic" src="images/icons/Shield_2.png" width="44" height="44" alt="سپر"><span><b>آسِ سپر</b> — <b>همه‌ی امتیازهای حمله‌ی ورودی را، بدون
+            <li class="color-shield"><img class="ic" src="images/icons/Shield_2.png" width="44" height="44" alt="سپر"><span><b>آسِ سپر</b> — <b>همه‌ی امتیازهای حمله‌ی ورودی را، بدون
                         توجه به نوع، مسدود می‌کند</b>، <b>نصف</b> را به مهاجم برمی‌گرداند و <b>اگر آسیب برگشتی از جان مهاجم بیشتر باشد می‌تواند او را حذف کند</b>.</span></li>
-            <li style="--c:#2a4cff"><img class="ic" src="images/icons/Barrier_2.png" width="44" height="44" alt="سپر جادویی"><span><b>آسِ سپر جادویی</b> — <b>همه‌ی امتیازهای حمله‌ی
+            <li class="color-barrier"><img class="ic" src="images/icons/Barrier_2.png" width="44" height="44" alt="سپر جادویی"><span><b>آسِ سپر جادویی</b> — <b>همه‌ی امتیازهای حمله‌ی
                         ورودی را، بدون توجه به نوع، مسدود می‌کند</b> و <b>نصف امتیازهای حمله</b> را برای شما درمان می‌کند.</span></li>
-            <li style="--c:#d8d800"><img class="ic" src="images/icons/Poison_2.png" width="44" height="44" alt="سم"><span><b>آسِ سم</b> — یک <b>ضعف سمّی ۱۰ امتیازی</b> می‌گذارد که
+            <li class="color-poison"><img class="ic" src="images/icons/Poison_2.png" width="44" height="44" alt="سم"><span><b>آسِ سم</b> — یک <b>ضعف سمّی ۱۰ امتیازی</b> می‌گذارد که
                     <b>نصف امتیاز اصلی ۱۰ (۵ در هر نوبت) برای ۲ نوبت</b> آسیب می‌زند، <b>بلافاصله</b> شروع می‌شود (نه پس از ۲ دور)؛ <b>با قربانی کردن کارت درمان قابل مسدودسازی
                         نیست</b>.</span></li>
-            <li style="--c:#cccccc"><img class="ic" src="images/icons/Orb_2.png" width="44" height="44" alt="گوی"><span><b>آسِ گوی</b> — می‌تواند به انتخاب شما نقش <b>آسِ هر کارت
+            <li class="color-orb"><img class="ic" src="images/icons/Orb_2.png" width="44" height="44" alt="گوی"><span><b>آسِ گوی</b> — می‌تواند به انتخاب شما نقش <b>آسِ هر کارت
                         دیگری</b> را ایفا کند.</span></li>
         </ul>
 
@@ -851,42 +509,42 @@
                 <th>نوع</th>
                 <th>کاربرد</th>
             </tr>
-            <tr style="--c:#2fc000">
+            <tr class="color-heal">
                 <td><img class="ic" src="images/icons/Heal_2.png" width="36" height="36" alt="درمان"></td>
                 <td class="nm">درمان</td>
                 <td>درمان / قربانی در برابر سم</td>
             </tr>
-            <tr style="--c:#a000c0">
+            <tr class="color-boot">
                 <td><img class="ic" src="images/icons/Boot_2.png" width="36" height="36" alt="چکمه"></td>
                 <td class="nm">چکمه</td>
                 <td>حرکت / ‎+۱ حمله‌ی بدون نوع</td>
             </tr>
-            <tr style="--c:#ff7a00">
+            <tr class="color-sword">
                 <td><img class="ic" src="images/icons/Sword_2.png" width="36" height="36" alt="شمشیر"></td>
                 <td class="nm">شمشیر</td>
                 <td>حمله‌ی فیزیکی</td>
             </tr>
-            <tr style="--c:#ff2a10">
+            <tr class="color-staff">
                 <td><img class="ic" src="images/icons/Staff_2.png" width="36" height="36" alt="عصا"></td>
                 <td class="nm">عصا</td>
                 <td>حمله‌ی جادویی</td>
             </tr>
-            <tr style="--c:#6a58d6">
+            <tr class="color-shield">
                 <td><img class="ic" src="images/icons/Shield_2.png" width="36" height="36" alt="سپر"></td>
                 <td class="nm">سپر</td>
                 <td>دفاع در برابر فیزیکی</td>
             </tr>
-            <tr style="--c:#2a4cff">
+            <tr class="color-barrier">
                 <td><img class="ic" src="images/icons/Barrier_2.png" width="36" height="36" alt="سپر جادویی"></td>
                 <td class="nm">سپر جادویی</td>
                 <td>دفاع در برابر جادویی</td>
             </tr>
-            <tr style="--c:#d8d800">
+            <tr class="color-poison">
                 <td><img class="ic" src="images/icons/Poison_2.png" width="36" height="36" alt="سم"></td>
                 <td class="nm">سم</td>
                 <td>ضعف، آسیب پس از ۲ دور</td>
             </tr>
-            <tr style="--c:#cccccc">
+            <tr class="color-orb">
                 <td><img class="ic" src="images/icons/Orb_2.png" width="36" height="36" alt="گوی"></td>
                 <td class="nm">گوی</td>
                 <td>هر نوع</td>
@@ -899,42 +557,42 @@
                 <th>آس</th>
                 <th>اثر</th>
             </tr>
-            <tr style="--c:#a000c0">
+            <tr class="color-boot">
                 <td><img class="ic" src="images/icons/Boot_2.png" width="36" height="36" alt="چکمه"></td>
                 <td class="nm">چکمه</td>
                 <td>۱۰ واحد حرکت؛ پرواز به هر جا</td>
             </tr>
-            <tr style="--c:#2fc000">
+            <tr class="color-heal">
                 <td><img class="ic" src="images/icons/Heal_2.png" width="36" height="36" alt="درمان"></td>
                 <td class="nm">درمان</td>
                 <td>۱۰ + ۲ در هر نوبت × ۲ نوبت (در کل ۱۴)</td>
             </tr>
-            <tr style="--c:#ff7a00">
+            <tr class="color-sword">
                 <td><img class="ic" src="images/icons/Sword_2.png" width="36" height="36" alt="شمشیر"></td>
                 <td class="nm">شمشیر</td>
                 <td>‎+ نصف جان دشمن + ۵ (یا ‎+۱۰ اگر جان دشمن < ۱۰)</td>
             </tr>
-            <tr style="--c:#ff2a10">
+            <tr class="color-staff">
                 <td><img class="ic" src="images/icons/Staff_2.png" width="36" height="36" alt="عصا"></td>
                 <td class="nm">عصا</td>
                 <td>‎+۱۰ حمله، ‎+۳ برد</td>
             </tr>
-            <tr style="--c:#6a58d6">
+            <tr class="color-shield">
                 <td><img class="ic" src="images/icons/Shield_2.png" width="36" height="36" alt="سپر"></td>
                 <td class="nm">سپر</td>
                 <td>مسدودسازی کامل؛ برگرداندن نصف</td>
             </tr>
-            <tr style="--c:#2a4cff">
+            <tr class="color-barrier">
                 <td><img class="ic" src="images/icons/Barrier_2.png" width="36" height="36" alt="سپر جادویی"></td>
                 <td class="nm">سپر جادویی</td>
                 <td>مسدودسازی کامل؛ درمان نصف</td>
             </tr>
-            <tr style="--c:#d8d800">
+            <tr class="color-poison">
                 <td><img class="ic" src="images/icons/Poison_2.png" width="36" height="36" alt="سم"></td>
                 <td class="nm">سم</td>
                 <td>۱۰ واحد؛ ۵ در هر نوبت برای ۲ نوبت؛ با درمان قابل مسدودسازی نیست</td>
             </tr>
-            <tr style="--c:#cccccc">
+            <tr class="color-orb">
                 <td><img class="ic" src="images/icons/Orb_2.png" width="36" height="36" alt="گوی"></td>
                 <td class="nm">گوی</td>
                 <td>نقش هر آس دیگری</td>
