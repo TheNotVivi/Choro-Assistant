@@ -7,7 +7,7 @@
             color-scheme: dark
         }
 
-        @media(prefers-color-scheme:light) {
+        /* @media(prefers-color-scheme:light) {
             :root {
                 --bg: #f6f0ff;
                 --bg2: #fff;
@@ -16,7 +16,7 @@
                 --mut: #5a4c86;
                 color-scheme: light
             }
-        }
+        } */
 
         * {
             box-sizing: border-box
