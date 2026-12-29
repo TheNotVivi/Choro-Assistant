@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'choro-assistant-';
-const CACHE_NAME = `${CACHE_PREFIX}2.0.1+1`;
+const CACHE_NAME = `${CACHE_PREFIX}2.0.1+2`;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
