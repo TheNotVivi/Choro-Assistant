@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'choro-assistant-';
-const CACHE_NAME = `${CACHE_PREFIX}2.0.2+1`;
+const CACHE_NAME = `${CACHE_PREFIX}2.0.2+2`;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -61,6 +61,35 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  // Prefer the deployed version, but keep the cached value available offline.
+  if (new URL(event.request.url).pathname.endsWith('/version.json')) {
+    event.respondWith(
+      (async () => {
+        let response;
+        try {
+          response = await fetch(event.request, { cache: 'no-store' });
+        } catch (error) {
+          const cachedResponse = await caches.match(event.request, {
+            ignoreSearch: true,
+          });
+          if (cachedResponse) return cachedResponse;
+          throw error;
+        }
+
+        if (response.ok) {
+          try {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(event.request, response.clone());
+          } catch (error) {
+            console.warn('[SW] Failed to cache version.json:', error);
+          }
+        }
+        return response;
+      })()
+    );
+    return;
+  }
 
   // 1. Handle HTML5 <audio>/<video> Range requests from Cache Storage
   if (event.request.headers.has('range')) {
