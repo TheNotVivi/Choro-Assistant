@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'choro-assistant-';
-const CACHE_NAME = `${CACHE_PREFIX}2.0.1+5`;
+const CACHE_NAME = `${CACHE_PREFIX}2.0.2+1`;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -70,10 +70,29 @@ self.addEventListener('fetch', (event) => {
 
   // 2. Handle page navigations offline
   if (event.request.mode === 'navigate') {
+    const requestUrl = new URL(event.request.url);
+    const scopeUrl = new URL(self.registration.scope);
+
+    // Get the path relative to the PWA installation directory.
+    const relativePath = requestUrl.pathname.startsWith(scopeUrl.pathname)
+      ? requestUrl.pathname.slice(scopeUrl.pathname.length)
+      : '';
+
+    // Actual HTML documents inside assets must NOT receive index.html.
+    if (relativePath.startsWith('assets/')) {
+      event.respondWith(
+        caches.match(event.request, { ignoreSearch: true })
+          .then((cachedFile) => cachedFile || fetch(event.request))
+      );
+      return;
+    }
+
+    // Flutter application routes receive the application shell.
     event.respondWith(
-      caches.match('index.html', { ignoreSearch: true }).then((cachedPage) => {
-        return cachedPage || fetch(event.request);
-      })
+      caches.match(
+        new URL('index.html', self.registration.scope).href,
+        { ignoreSearch: true }
+      ).then((cachedPage) => cachedPage || fetch(event.request))
     );
     return;
   }
